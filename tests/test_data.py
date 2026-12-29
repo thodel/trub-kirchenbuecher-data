@@ -1,0 +1,40 @@
+import json,sys,unittest
+from pathlib import Path
+R=Path(__file__).resolve().parent.parent; sys.path.insert(0,str(R/'scripts'))
+from names import fsim,ssim
+from spouse import spouses
+D=lambda n:json.loads((R/'site/data'/f'{n}.json').read_text())
+class Data(unittest.TestCase):
+    @classmethod
+    def setUpClass(c): c.P={r[0]:r for r in D('persons')}; c.X=D('person'); c.E=D('entries'); c.G=D('pages')
+    def test_references(self):
+        for k,e in self.E.items():
+            self.assertIn(e[2],self.G)
+            for p,_ in e[13]: self.assertIn(p,self.P,k)
+            if e[14]: self.assertIn(e[14],self.E)
+        for i,x in self.X.items():
+            for _,b,ev in x['rel']: self.assertIn(b,self.P); self.assertTrue(all(v in self.E for v in ev))
+    def test_relations_are_mutual(self):
+        back={'vater':'kind','mutter':'kind','partner':'partner','pate':'patenkind','patin':'patenkind'}
+        for i,x in self.X.items():
+            for r,b,_ in x['rel']:
+                if r in back: self.assertTrue(any(q[0]==back[r] and q[1]==i for q in self.X[b]['rel']),(i,r,b))
+    def test_no_cycles_or_absurd_lives(self):
+        for i,x in self.X.items():
+            par={b for r,b,_ in x['rel'] if r in('vater','mutter')}; kid={b for r,b,_ in x['rel'] if r=='kind'}
+            self.assertFalse(par&kid,i); self.assertNotIn(i,par|kid)
+            self.assertLessEqual(sum(r=='vater' for r,*_ in x['rel']),1,i); self.assertLessEqual(sum(r=='mutter' for r,*_ in x['rel']),1,i)
+            p=self.P[i]
+            if p[5] and p[7]: self.assertLessEqual(p[5][:4],p[7][:4],i)
+            if p[8] and p[9]: self.assertLess(p[9]-p[8],60,i)
+    def test_merges_carry_a_reason(self):
+        for i,x in self.X.items():
+            if len({v[0] for v in x['ev']})>1: self.assertTrue(x.get('why'),i)
+    def test_no_transkribus_accounts(self):
+        for f in [*(R/'site/data').glob('*.json'),*(R/'readings').glob('*')]:
+            if f.is_file(): self.assertNotIn('@',f.read_text(),f.name)
+    def test_names(self):
+        self.assertTrue(fsim('Christen','Christian') and ssim('Wüthrich','Wütrich') and ssim('Wasmer','Waßmer'))
+        self.assertFalse(fsim('Hans','Peter') or ssim('Beer','Burri'))
+        self.assertEqual(spouses('get. hier, 22. Sept. 1837; adm.')[0][1],'1837-09-22')
+if __name__=='__main__': unittest.main()
