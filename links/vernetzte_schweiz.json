@@ -10,10 +10,15 @@
   ],
   "m": "Aarau",
   "q": "ab",
-  "ev": "19-0034l-1",
+  "ev": "18-0019l-1",
   "ym": 1839,
   "h": true,
   "r": [
+   [
+    1877,
+    "aarau:1877-gebaeude-042-E026",
+    "Siegenthaler geb. Waßmer, Privatin, von Trub."
+   ],
    [
     1877,
     "aarau:1877-gebaeude-042-E026",
@@ -32,10 +37,15 @@
   ],
   "m": "Aarau",
   "q": "ab",
-  "ev": "19-0034l-1",
+  "ev": "18-0019l-1",
   "ym": 1839,
   "h": true,
   "r": [
+   [
+    1879,
+    "aarau:1879-gebaeude-042-E003",
+    "772 Wittwe Siegenthaler geb. Waßmer, Ladenhändlers, von Trub."
+   ],
    [
     1879,
     "aarau:1879-gebaeude-042-E003",
@@ -54,10 +64,15 @@
   ],
   "m": "Aarau",
   "q": "ab",
-  "ev": "19-0034l-1",
+  "ev": "18-0019l-1",
   "ym": 1839,
   "h": true,
   "r": [
+   [
+    1881,
+    "aarau:1881-gebaeude-043-E042",
+    "Siegenthaler geb. Waßmer, von Trub."
+   ],
    [
     1881,
     "aarau:1881-gebaeude-043-E042",
@@ -77,10 +92,15 @@
   ],
   "m": "Aarau",
   "q": "ab",
-  "ev": "19-0034l-1",
+  "ev": "18-0019l-1",
   "ym": 1839,
   "h": true,
   "r": [
+   [
+    1884,
+    "aarau:1884-einwohner-049-L009",
+    "Siegenthaler-Waßmer, Elisabeth, Wittwe, Partik., von Trueb (Bern), vor dem Haldenthor 772."
+   ],
    [
     1884,
     "aarau:1884-einwohner-049-L009",
@@ -89,7 +109,7 @@
   ]
  },
  {
-  "p": "19-0080r-5-1",
+  "p": "18-0060l-2-1",
   "e": "e59ea28e14a",
   "g": "sicher",
   "why": [
@@ -100,8 +120,8 @@
   ],
   "m": "Basel",
   "q": "ab",
-  "ev": "19-0080r-5",
-  "ym": 1847,
+  "ev": "18-0060l-2",
+  "ym": 1844,
   "h": false,
   "r": [
    [
@@ -113,6 +133,34 @@
     1865,
     "basel:1865-einwohner-095-E030",
     "74 Fankhauser-Buser, Daniel, Wirth, v. Trueb, Bern. 7 Heumattstraße."
+   ]
+  ]
+ },
+ {
+  "p": "19-0075l-3-2",
+  "e": "ee6d1a58c56",
+  "g": "sicher",
+  "why": [
+   "Familiennamen beider Eheleute (Wüthrich–Dettwiler)",
+   "Vorname",
+   "Heimatort im Adressbuch «Trueb, Bern»",
+   "Eherodel nennt Basel als Wohn- oder Trauort"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "19-0075l-3",
+  "ym": 1857,
+  "h": true,
+  "r": [
+   [
+    1865,
+    "basel:1865-einwohner-407-E018",
+    "119 — =Dettwyler, Wb. Louise, Lehenbeständerin, v. Trueb, Bern. 1 Breitestraße."
+   ],
+   [
+    1870,
+    "basel:1870-einwohner-209-E031",
+    "119 Wüthrich-Dettwyler, Wwe. Louise, Lehenbeständerin, v. Trueb, Bern, 1 Breitestr."
    ]
   ]
  },
@@ -191,30 +239,25 @@
   ]
  },
  {
-  "p": "26-0042l-2-3",
-  "e": "ee6d1a58c56",
+  "p": "26-0100l-4-0",
+  "e": "e02730e169c",
   "g": "sicher",
   "why": [
-   "Familiennamen beider Eheleute (Wüthrich–Dettwyler)",
+   "Familiennamen beider Eheleute (Röthlisberger–Witzig)",
    "Vorname",
    "Heimatort im Adressbuch «Trueb, Bern»",
    "Eherodel nennt Basel als Wohn- oder Trauort"
   ],
   "m": "Basel",
   "q": "ab",
-  "ev": "26-0042l-2",
-  "ym": 1857,
+  "ev": "20-0039l-6",
+  "ym": 1862,
   "h": true,
   "r": [
    [
-    1865,
-    "basel:1865-einwohner-407-E018",
-    "119 — =Dettwyler, Wb. Louise, Lehenbeständerin, v. Trueb, Bern. 1 Breitestraße."
-   ],
-   [
     1870,
-    "basel:1870-einwohner-209-E031",
-    "119 Wüthrich-Dettwyler, Wwe. Louise, Lehenbeständerin, v. Trueb, Bern, 1 Breitestr."
+    "basel:1870-einwohner-148-E030",
+    "227 — =Witzig, J. Peter, Lohnkutscher, v. Trueb, Bern, 47 Steinenvorstadt."
    ]
   ]
  },
@@ -223,7 +266,7 @@
   "e": "e6be51284b5",
   "g": "sicher",
   "why": [
-   "Familiennamen beider Eheleute (Salfinger–Weiß)",
+   "Familiennamen beider Eheleute (Salfinger–Weiss)",
    "Vorname",
    "Heimatort im Adressbuch «Trueb, Bern»",
    "Eherodel nennt Basel als Wohn- oder Trauort"
@@ -263,7 +306,7 @@
   ],
   "m": "Basel",
   "q": "ab",
-  "ev": "27-0051l-4",
+  "ev": "20-0077r-1",
   "ym": 1868,
   "h": true,
   "r": [
@@ -348,44 +391,7 @@
   ]
  },
  {
-  "p": "26-0028r-7-3",
-  "e": "e1e3cbd8e72",
-  "g": "wahrscheinlich",
-  "why": [
-   "Familiennamen beider Eheleute (Zürcher–Hauenstein)",
-   "Vorname",
-   "Heimatort im Adressbuch «Trub (Bern).»"
-  ],
-  "m": "Aarau",
-  "q": "ab",
-  "ev": "19-0057l-7",
-  "ym": 1855,
-  "h": true,
-  "r": [
-   [
-    1896,
-    "aarau:1896-einwohner-166-L048",
-    "— geb. Hauenstein, Anna, vor dem Haldenthor 802."
-   ],
-   [
-    1896,
-    "aarau:1896-gebaeude-083-L035",
-    "Zürcher geb. Hauenstein, Anna, Part., von Trub (Bern)."
-   ],
-   [
-    1899,
-    "aarau:1899-einwohner-153-L016",
-    "— geb. Hauenstein, Anna, vor dem Haldenthor 802."
-   ],
-   [
-    1899,
-    "aarau:1899-gebaeude-072-L007",
-    "— geb. Hauenstein, Anna, Part., von Trub (Bern)."
-   ]
-  ]
- },
- {
-  "p": "26-0115r-2-2",
+  "p": "18-0006l-4-0",
   "e": "e1d7e216e18",
   "g": "wahrscheinlich",
   "why": [
@@ -403,6 +409,33 @@
     1913,
     "aarau:1913-einwohner-144-L039",
     "— -Neuenschwander, Magdalena, Witwe, Privatin, Trubschachen (Bern). Milchgasse 154."
+   ]
+  ]
+ },
+ {
+  "p": "26-0028r-7-3",
+  "e": "e1e3cbd8e72",
+  "g": "wahrscheinlich",
+  "why": [
+   "Familiennamen beider Eheleute (Zürcher–Hauenstein)",
+   "Vorname",
+   "Heimatort im Adressbuch «Trub (Bern).»"
+  ],
+  "m": "Aarau",
+  "q": "ab",
+  "ev": "19-0057l-7",
+  "ym": 1855,
+  "h": true,
+  "r": [
+   [
+    1896,
+    "aarau:1896-gebaeude-083-L035",
+    "Zürcher geb. Hauenstein, Anna, Part., von Trub (Bern)."
+   ],
+   [
+    1899,
+    "aarau:1899-gebaeude-072-L007",
+    "— geb. Hauenstein, Anna, Part., von Trub (Bern)."
    ]
   ]
  },
@@ -429,28 +462,6 @@
   ]
  },
  {
-  "p": "26-0100l-4-0",
-  "e": "e02730e169c",
-  "g": "wahrscheinlich",
-  "why": [
-   "Familiennamen beider Eheleute (Röthlisberger–Witzig)",
-   "Vorname",
-   "Heimatort im Adressbuch «Trueb, Bern»"
-  ],
-  "m": "Basel",
-  "q": "ab",
-  "ev": "26-0100l-4",
-  "ym": 1862,
-  "h": true,
-  "r": [
-   [
-    1870,
-    "basel:1870-einwohner-148-E030",
-    "227 — =Witzig, J. Peter, Lohnkutscher, v. Trueb, Bern, 47 Steinenvorstadt."
-   ]
-  ]
- },
- {
   "p": "r25-286-2147-1",
   "e": "ede2d8fe50c",
   "g": "wahrscheinlich",
@@ -473,46 +484,262 @@
   ]
  },
  {
-  "p": "11-0030r-1-1",
-  "e": "eb0cc4f23ae",
+  "p": "18-0002r-1-0",
+  "e": "e0c91e0b729",
   "g": "möglich",
   "why": [
-   "Familiennamen beider Eheleute (Blum–Baumgartner)",
+   "Familiennamen beider Eheleute (Zimmerli–Müller)",
    "Vorname",
    "Heimatort im Adressbuch nicht genannt"
   ],
   "m": "Basel",
   "q": "ab",
-  "ev": "11-0030r-1",
-  "ym": 1839,
-  "h": false,
+  "ev": "27-0070r-5",
+  "ym": 1870,
+  "h": true,
   "r": [
    [
-    1883,
-    "basel:1883-einwohner-034-E013",
-    "— -Baumgartner Joh., Tagl., 2 Kleinhüningerweg."
+    1902,
+    "basel:1902-einwohner-557-E067",
+    "— gesch. Müller Verena Sophie Rosa, 66 Eulerstr."
+   ],
+   [
+    1902,
+    "basel:1902-einwohner-559-E067",
+    "— gesch. Müller Verena Sophie Rosa, 66 Eulerstr."
+   ],
+   [
+    1903,
+    "basel:1903-einwohner-580-E057",
+    "— gesch. Müller Verena Sophie Rosa, 66 Eulerstr."
+   ],
+   [
+    1904,
+    "basel:1904-einwohner-594-E022",
+    "— gesch. Müller Verena Sophie Rosa, 66 Eulerstr."
    ]
   ]
  },
  {
-  "p": "11-0030r-1-1",
-  "e": "eaa4e395ef3",
+  "p": "18-0002r-1-0",
+  "e": "ea5216bbe7a",
   "g": "möglich",
   "why": [
-   "Familiennamen beider Eheleute (Blum–Baumgartner)",
+   "Familiennamen beider Eheleute (Zimmerli–Müller)",
    "Vorname",
    "Heimatort im Adressbuch nicht genannt"
   ],
   "m": "Basel",
   "q": "ab",
-  "ev": "11-0030r-1",
-  "ym": 1839,
-  "h": false,
+  "ev": "27-0070r-5",
+  "ym": 1870,
+  "h": true,
   "r": [
    [
-    1884,
-    "basel:1884-einwohner-035-E052",
-    "— -Baumgartner Joh., Tagl., 214 Isteinerstr."
+    1910,
+    "basel:1910-einwohner-473-E067",
+    "— gesch. Müller Verena Sophie, Gouvernante, 6 Schönbeinstr."
+   ],
+   [
+    1911,
+    "basel:1911-einwohner-487-E007",
+    "— gesch. Müller Verena Sophie, Gouvernante, 6 Schönbeinstr."
+   ],
+   [
+    1912,
+    "basel:1912-einwohner-501-E033",
+    "— gesch. Müller Verena Sophie, Gouvernante, 6 Schönbeinstr."
+   ]
+  ]
+ },
+ {
+  "p": "18-0169r-4-0",
+  "e": "ec9c1725669",
+  "g": "möglich",
+  "why": [
+   "Familiennamen beider Eheleute (Ramseier–Jost)",
+   "Vorname",
+   "Heimatort im Adressbuch nicht genannt",
+   "Eherodel nennt Basel als Wohn- oder Trauort"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "27-0124l-7",
+  "ym": 1873,
+  "h": true,
+  "r": [
+   [
+    1880,
+    "basel:1880-einwohner-192-E022",
+    "Ramseier-Jost Peter, Tagl., 117 Bläsiringweg."
+   ]
+  ]
+ },
+ {
+  "p": "18-0169r-4-0",
+  "e": "eeb99cc6868",
+  "g": "möglich",
+  "why": [
+   "Familiennamen beider Eheleute (Ramseier–Jost)",
+   "Vorname",
+   "Heimatort im Adressbuch nicht genannt",
+   "Eherodel nennt Basel als Wohn- oder Trauort"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "27-0124l-7",
+  "ym": 1873,
+  "h": true,
+  "r": [
+   [
+    1896,
+    "basel:1896-einwohner-296-E017",
+    "— -Jost Peter, Tagl., 30 Weberg."
+   ],
+   [
+    1897,
+    "basel:1897-einwohner-308-E068",
+    "— Jost Peter, Tagl., 30 Weberg."
+   ],
+   [
+    1898,
+    "basel:1898-einwohner-322-E006",
+    "— -Jost Peter, Tagl., 30 Weberg."
+   ],
+   [
+    1899,
+    "basel:1899-einwohner-337-E015",
+    "— -Jost Peter, Tagl., 30 Weberg."
+   ],
+   [
+    1900,
+    "basel:1900-einwohner-360-E054",
+    "— -Jost Peter, Tagl., 30 Web erg."
+   ],
+   [
+    1901,
+    "basel:1901-einwohner-362-E054",
+    "— -Jost Peter, Tagl., 30 Weberg."
+   ],
+   [
+    1902,
+    "basel:1902-einwohner-376-E028",
+    "— -Jost Peter, Tagl., 5 Weberg."
+   ],
+   [
+    1903,
+    "basel:1903-einwohner-392-E068",
+    "— -Jost Peter, Tagl., 5 Weberg."
+   ],
+   [
+    1904,
+    "basel:1904-einwohner-400-E054",
+    "— -Jost Peter, Tagl., 5 Weberg."
+   ],
+   [
+    1905,
+    "basel:1905-einwohner-412-E006",
+    "— Jost Peter, Tagl., 2 Weberg."
+   ],
+   [
+    1906,
+    "basel:1906-einwohner-419-E050",
+    "— (-Jost) Peter, Tagl., 22 Rheing."
+   ],
+   [
+    1907,
+    "basel:1907-einwohner-429-E036",
+    "Ramseier(-Jost) Peter, Tagl., 22 Rheing."
+   ],
+   [
+    1908,
+    "basel:1908-einwohner-444-E020",
+    "— (-Jost) Peter, Tagl., 22 Rheing."
+   ],
+   [
+    1909,
+    "basel:1909-einwohner-465-E006",
+    "— (-Jost) Peter, Tagl., 22 Rheing."
+   ],
+   [
+    1910,
+    "basel:1910-einwohner-327-E055",
+    "— (-Jost) Peter, Tagl., 22 Rheing."
+   ],
+   [
+    1911,
+    "basel:1911-einwohner-335-E106",
+    "— (-Jost) Peter, Tagl., 22 Rheing."
+   ],
+   [
+    1912,
+    "basel:1912-einwohner-345-E099",
+    "— (-Jost) Peter, Tagl., 22 Rheing."
+   ],
+   [
+    1913,
+    "basel:1913-einwohner-357-E039",
+    "— (-Jost) Peter, Tagl., 22 Rheing."
+   ],
+   [
+    1914,
+    "basel:1914-einwohner-364-E086",
+    "— (-Jost) Peter, Tagl., 22 Rheing."
+   ]
+  ]
+ },
+ {
+  "p": "18-0199l-4-0",
+  "e": "ed3b80c94ef",
+  "g": "möglich",
+  "why": [
+   "Familiennamen beider Eheleute (Ziegler–Rentsch)",
+   "Vorname",
+   "Heimatort im Adressbuch nicht genannt"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "27-0159r-5",
+  "ym": 1875,
+  "h": true,
+  "r": [
+   [
+    1910,
+    "basel:1910-einwohner-473-E017",
+    "— -Rentsch Wwe. Marie, 16 Holderstr."
+   ],
+   [
+    1911,
+    "basel:1911-einwohner-486-E064",
+    "— Rentsch Wwe. Marie, 103 Elsässerstr."
+   ],
+   [
+    1912,
+    "basel:1912-einwohner-500-E087",
+    "— Rentsch Wwe. Marie, 103 Elsässerstr."
+   ]
+  ]
+ },
+ {
+  "p": "19-0146r-5-1",
+  "e": "edbfee8a768",
+  "g": "möglich",
+  "why": [
+   "Familiennamen beider Eheleute (Fankhauser–Lüscher)",
+   "Vorname",
+   "Heimatort im Adressbuch nicht genannt",
+   "Eherodel nennt Basel als Wohn- oder Trauort"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "19-0146r-5",
+  "ym": 1860,
+  "h": true,
+  "r": [
+   [
+    1880,
+    "basel:1880-einwohner-066-E049",
+    "— -Lüscher Joh. Jacob, Fabrikarbeiter, 8 Schwaneng."
    ]
   ]
  },
@@ -562,11 +789,33 @@
   ]
  },
  {
+  "p": "26-0070l-2-3",
+  "e": "e80b09dd198",
+  "g": "möglich",
+  "why": [
+   "Familiennamen beider Eheleute (Zürcher–Schaub)",
+   "Vorname",
+   "Heimatort im Adressbuch nicht genannt"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "26-0070l-2",
+  "ym": 1859,
+  "h": true,
+  "r": [
+   [
+    1885,
+    "basel:1885-einwohner-314-E022",
+    "— -Schaub Maria, 35 Binningerstr."
+   ]
+  ]
+ },
+ {
   "p": "26-0118r-2-0",
   "e": "e73c491458f",
   "g": "möglich",
   "why": [
-   "Familiennamen beider Eheleute (Salfinger–Weiß)",
+   "Familiennamen beider Eheleute (Salfinger–Weiss)",
    "Vorname",
    "Heimatort im Adressbuch nicht genannt",
    "Eherodel nennt Basel als Wohn- oder Trauort"
@@ -633,7 +882,7 @@
   ],
   "m": "Basel",
   "q": "ab",
-  "ev": "27-0051l-4",
+  "ev": "20-0077r-1",
   "ym": 1868,
   "h": true,
   "r": [
@@ -656,7 +905,7 @@
   ],
   "m": "Basel",
   "q": "ab",
-  "ev": "27-0051l-4",
+  "ev": "20-0077r-1",
   "ym": 1868,
   "h": true,
   "r": [
@@ -694,7 +943,7 @@
   ],
   "m": "Basel",
   "q": "ab",
-  "ev": "27-0051l-4",
+  "ev": "20-0077r-1",
   "ym": 1868,
   "h": true,
   "r": [
@@ -732,7 +981,7 @@
   ],
   "m": "Basel",
   "q": "ab",
-  "ev": "27-0051l-4",
+  "ev": "20-0077r-1",
   "ym": 1868,
   "h": true,
   "r": [
@@ -774,75 +1023,6 @@
   ]
  },
  {
-  "p": "27-0070r-5-2",
-  "e": "e0c91e0b729",
-  "g": "möglich",
-  "why": [
-   "Familiennamen beider Eheleute (Zimmerli–Müller)",
-   "Vorname",
-   "Heimatort im Adressbuch nicht genannt"
-  ],
-  "m": "Basel",
-  "q": "ab",
-  "ev": "27-0070r-5",
-  "ym": 1870,
-  "h": true,
-  "r": [
-   [
-    1902,
-    "basel:1902-einwohner-557-E067",
-    "— gesch. Müller Verena Sophie Rosa, 66 Eulerstr."
-   ],
-   [
-    1902,
-    "basel:1902-einwohner-559-E067",
-    "— gesch. Müller Verena Sophie Rosa, 66 Eulerstr."
-   ],
-   [
-    1903,
-    "basel:1903-einwohner-580-E057",
-    "— gesch. Müller Verena Sophie Rosa, 66 Eulerstr."
-   ],
-   [
-    1904,
-    "basel:1904-einwohner-594-E022",
-    "— gesch. Müller Verena Sophie Rosa, 66 Eulerstr."
-   ]
-  ]
- },
- {
-  "p": "27-0070r-5-2",
-  "e": "ea5216bbe7a",
-  "g": "möglich",
-  "why": [
-   "Familiennamen beider Eheleute (Zimmerli–Müller)",
-   "Vorname",
-   "Heimatort im Adressbuch nicht genannt"
-  ],
-  "m": "Basel",
-  "q": "ab",
-  "ev": "27-0070r-5",
-  "ym": 1870,
-  "h": true,
-  "r": [
-   [
-    1910,
-    "basel:1910-einwohner-473-E067",
-    "— gesch. Müller Verena Sophie, Gouvernante, 6 Schönbeinstr."
-   ],
-   [
-    1911,
-    "basel:1911-einwohner-487-E007",
-    "— gesch. Müller Verena Sophie, Gouvernante, 6 Schönbeinstr."
-   ],
-   [
-    1912,
-    "basel:1912-einwohner-501-E033",
-    "— gesch. Müller Verena Sophie, Gouvernante, 6 Schönbeinstr."
-   ]
-  ]
- },
- {
   "p": "27-0071r-4-0",
   "e": "ed37c5e9adf",
   "g": "möglich",
@@ -853,7 +1033,7 @@
   ],
   "m": "Basel",
   "q": "ab",
-  "ev": "27-0071r-4",
+  "ev": "20-0122l-2",
   "ym": 1870,
   "h": true,
   "r": [
@@ -1166,142 +1346,6 @@
   ]
  },
  {
-  "p": "27-0124l-7-0",
-  "e": "ec9c1725669",
-  "g": "möglich",
-  "why": [
-   "Familiennamen beider Eheleute (Ramseier–Jost)",
-   "Vorname",
-   "Heimatort im Adressbuch nicht genannt",
-   "Eherodel nennt Basel als Wohn- oder Trauort"
-  ],
-  "m": "Basel",
-  "q": "ab",
-  "ev": "27-0124l-7",
-  "ym": 1873,
-  "h": true,
-  "r": [
-   [
-    1880,
-    "basel:1880-einwohner-192-E022",
-    "Ramseier-Jost Peter, Tagl., 117 Bläsiringweg."
-   ]
-  ]
- },
- {
-  "p": "27-0124l-7-0",
-  "e": "eeb99cc6868",
-  "g": "möglich",
-  "why": [
-   "Familiennamen beider Eheleute (Ramseier–Jost)",
-   "Vorname",
-   "Heimatort im Adressbuch nicht genannt",
-   "Eherodel nennt Basel als Wohn- oder Trauort"
-  ],
-  "m": "Basel",
-  "q": "ab",
-  "ev": "27-0124l-7",
-  "ym": 1873,
-  "h": true,
-  "r": [
-   [
-    1896,
-    "basel:1896-einwohner-296-E017",
-    "— -Jost Peter, Tagl., 30 Weberg."
-   ],
-   [
-    1897,
-    "basel:1897-einwohner-308-E068",
-    "— Jost Peter, Tagl., 30 Weberg."
-   ],
-   [
-    1898,
-    "basel:1898-einwohner-322-E006",
-    "— -Jost Peter, Tagl., 30 Weberg."
-   ],
-   [
-    1899,
-    "basel:1899-einwohner-337-E015",
-    "— -Jost Peter, Tagl., 30 Weberg."
-   ],
-   [
-    1900,
-    "basel:1900-einwohner-360-E054",
-    "— -Jost Peter, Tagl., 30 Web erg."
-   ],
-   [
-    1901,
-    "basel:1901-einwohner-362-E054",
-    "— -Jost Peter, Tagl., 30 Weberg."
-   ],
-   [
-    1902,
-    "basel:1902-einwohner-376-E028",
-    "— -Jost Peter, Tagl., 5 Weberg."
-   ],
-   [
-    1903,
-    "basel:1903-einwohner-392-E068",
-    "— -Jost Peter, Tagl., 5 Weberg."
-   ],
-   [
-    1904,
-    "basel:1904-einwohner-400-E054",
-    "— -Jost Peter, Tagl., 5 Weberg."
-   ],
-   [
-    1905,
-    "basel:1905-einwohner-412-E006",
-    "— Jost Peter, Tagl., 2 Weberg."
-   ],
-   [
-    1906,
-    "basel:1906-einwohner-419-E050",
-    "— (-Jost) Peter, Tagl., 22 Rheing."
-   ],
-   [
-    1907,
-    "basel:1907-einwohner-429-E036",
-    "Ramseier(-Jost) Peter, Tagl., 22 Rheing."
-   ],
-   [
-    1908,
-    "basel:1908-einwohner-444-E020",
-    "— (-Jost) Peter, Tagl., 22 Rheing."
-   ],
-   [
-    1909,
-    "basel:1909-einwohner-465-E006",
-    "— (-Jost) Peter, Tagl., 22 Rheing."
-   ],
-   [
-    1910,
-    "basel:1910-einwohner-327-E055",
-    "— (-Jost) Peter, Tagl., 22 Rheing."
-   ],
-   [
-    1911,
-    "basel:1911-einwohner-335-E106",
-    "— (-Jost) Peter, Tagl., 22 Rheing."
-   ],
-   [
-    1912,
-    "basel:1912-einwohner-345-E099",
-    "— (-Jost) Peter, Tagl., 22 Rheing."
-   ],
-   [
-    1913,
-    "basel:1913-einwohner-357-E039",
-    "— (-Jost) Peter, Tagl., 22 Rheing."
-   ],
-   [
-    1914,
-    "basel:1914-einwohner-364-E086",
-    "— (-Jost) Peter, Tagl., 22 Rheing."
-   ]
-  ]
- },
- {
   "p": "27-0146r-5-1",
   "e": "ead0b109cb3",
   "g": "möglich",
@@ -1542,38 +1586,6 @@
     1886,
     "basel:1886-einwohner-058-E007",
     "— -Lanz Wwe. Marie, Tagl., 29 Biningerstr."
-   ]
-  ]
- },
- {
-  "p": "27-0159r-5-2",
-  "e": "ed3b80c94ef",
-  "g": "möglich",
-  "why": [
-   "Familiennamen beider Eheleute (Ziegler–Rentsch)",
-   "Vorname",
-   "Heimatort im Adressbuch nicht genannt"
-  ],
-  "m": "Basel",
-  "q": "ab",
-  "ev": "27-0159r-5",
-  "ym": 1875,
-  "h": true,
-  "r": [
-   [
-    1910,
-    "basel:1910-einwohner-473-E017",
-    "— -Rentsch Wwe. Marie, 16 Holderstr."
-   ],
-   [
-    1911,
-    "basel:1911-einwohner-486-E064",
-    "— Rentsch Wwe. Marie, 103 Elsässerstr."
-   ],
-   [
-    1912,
-    "basel:1912-einwohner-500-E087",
-    "— Rentsch Wwe. Marie, 103 Elsässerstr."
    ]
   ]
  },
@@ -2287,7 +2299,7 @@
   ],
   "m": "Lausanne",
   "q": "ab",
-  "ev": "26-0116r-1",
+  "ev": "20-0247l-1",
   "ym": 1863,
   "h": true,
   "r": [
@@ -2317,6 +2329,29 @@
     1896,
     "lausanne:1896-einwohner-025-097",
     "Beer-Hirt, Elisabeth, ménag., Pré, 31."
+   ]
+  ]
+ },
+ {
+  "p": "27-0100r-3-3",
+  "e": "ef9259402bd",
+  "g": "möglich",
+  "why": [
+   "Familiennamen beider Eheleute (Steiner–Marquis)",
+   "Vorname",
+   "Heimatort im Adressbuch nicht genannt",
+   "Eherodel nennt Lausanne als Wohn- oder Trauort"
+  ],
+  "m": "Lausanne",
+  "q": "ab",
+  "ev": "27-0100r-3",
+  "ym": 1872,
+  "h": true,
+  "r": [
+   [
+    1907,
+    "lausanne:1907-einwohner-267-018",
+    "Steiner-Marquis Jeanne, ménagère, Martheray 51."
    ]
   ]
  },

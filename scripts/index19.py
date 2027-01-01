@@ -1,11 +1,11 @@
-"""The contemporary name index at the end of K Trub 19 (child's name -> book page), read independently of the entries:
+"""The contemporary name indexes at the end of K Trub 18, 19 and 20 (child's name -> book page), read independently of the entries:
 it tells whether an entry was missed and whether the child's name was read the same way twice."""
-import collections
+import collections,statistics
 from common import ROOT,load
 from names import ssim,fsim,sur,fore,lev
-def lines():
+def lines(vol):
     o=[]; last=''
-    for k,r in sorted(load('register19.jsonl').items()):
+    for k,r in sorted(load(f'register{vol}.jsonl').items()):
         for x in r:
             if not x.get('v'): continue
             n=x.get('n') or ''; n=last if n in('','[?]') else n; last=n
@@ -14,13 +14,22 @@ def lines():
                 except (ValueError,TypeError): continue
                 o.append({'n':n,'v':x['v'],'s':s,'f':(x.get('vater') or {}).get(str(s),''),'k':k,'u':s in (x.get('u') or [])})
     return o
-def bookpage(k): p=int(k[11:15]); return 2*p-6 if k[-1]=='l' else 2*p-5
+def plain(k): p=int(k[11:15]); return 2*p-6 if k[-1]=='l' else 2*p-5
+OFF={}
+def learn(pages):
+    """K Trub 18 and 20: blank openings and slips shift the count, so the offset is the median of the numbers read on the pages around"""
+    for v in('18','20'):
+        L=[(k,int(s)-plain(k)) for k,s in sorted(pages.items()) if k[7:9]==v and s.isdigit()]; K=sorted(k for k in pages if k[7:9]==v)
+        for k in K:
+            near=sorted(L,key=lambda x:abs(plain(x[0])-plain(k)))[:5]
+            if near: OFF[k]=int(statistics.median_low([o for _,o in near]))
+def bookpage(k): return plain(k)+OFF.get(k,0)
 def near(a,b,n=2): a,b=a.replace(' ',''),b.replace(' ',''); return max(len(a),len(b))>3 and lev(a,b)<=n
 def fnear(a,b): return fsim(a,b) or near(fore(a),fore(b).replace('ou','u')) or near(fore(a).replace('ou','u'),fore(b)) or near(fore(a).replace('ou','u').replace('ph','f'),fore(b).replace('ou','u').replace('ph','f'))
-def check(E,kids,father):
+def check(vol,E,kids,father):
     """marks e['ix']=[[family name, forename, level, index page, book page], ...]; returns counts and what stays open"""
-    if not (ROOT/'readings/register19.jsonl').exists(): return {}
-    I=lines(); al=[[e,k,None] for e in E for k in kids(e)]; P=collections.defaultdict(list); st=collections.Counter(); used=set()
+    if not (ROOT/f'readings/register{vol}.jsonl').exists(): return {}
+    I=lines(vol); al=[[e,k,None] for e in E for k in kids(e)]; P=collections.defaultdict(list); st=collections.Counter(); used=set()
     for y in al: P[bookpage(y[0]['k'])].append(y)
     def take(j,c,level):
         x=I[j]; c=[y for y in c if not y[2]]

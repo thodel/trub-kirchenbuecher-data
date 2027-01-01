@@ -47,6 +47,14 @@ if __name__=='__main__':
     L=[]
     @lru_cache(None)
     def near(k): return [x for q,v in pairs.items() if ssim(q[0],k[0]) and ssim(q[1],k[1]) for x in v]
+    sh=lambda x,z:bool(set(fore(x).split())&set(fore(z).split()))
+    @lru_cache(None)
+    def distinct(k):
+        """couples of these two family names; one that stands there twice because nothing proved it the same counts once"""
+        D=[]
+        for h,w in sorted({(a,b) for a,b,*_ in pairs[k]}):
+            if not any(sh(I[h][1],I[x][1]) and sh(I[w][1],I[y][1]) and not any(I[a][13] and I[b][13] and not fsim(I[a][13],I[b][13]) for a,b in((h,x),(w,y))) for x,y in D): D.append((h,w))
+        return len(D)
     print('Einlesen fertig',len(A),flush=True)
     for r in A:
         al=r.get('alliance_name') or r.get('maiden_name'); o=r.get('origin',''); tr=bool(TRUB.search(o)); y=int(r['volume'][:4])
@@ -65,7 +73,7 @@ if __name__=='__main__':
             txt=' '.join(E[e][9] if E[e][0]!='t' and E[e][1] not in(26,27) else ' '.join([E[e][16][0] if E[e][0]=='t' or any(v[0]==e and v[1]=='braeutigam' or v[0]==e and v[1]=='braut' for v in P[h]['ev']) else '']+[v[4] for z in(h,w) for v in P[z]['ev'] if v[0]==e]) for e in ev); city={'zuerich':'z[üu]rich'}.get(r['city'],r['city']); atcity=bool(re.search(rf'(?<!Ct )(?<!Kt )(?<!C )(?<!C\. )(?<!Ct\. )(?<!Kt\. )(?<!Canton )(?<!Kanton )\b{city}(?:-?stadt)?\b(?![ -]*land)',txt,re.I))      # the town, not «Ct. Bern» or Baselland
             src='Eherodel' if wed and any(E[e][0]=='e' for e in ev) else 'Taufrodel'
             if tr: g='sicher' if atcity else 'wahrscheinlich'
-            elif o or k[0]==k[1] or y-ym>45 or len(vs[k])>1 or len({(a,b) for a,b,*_ in pairs[k]})>1: continue
+            elif o or k[0]==k[1] or y-ym>45 or len(vs[k])>1 or distinct(k)>1: continue
             else: g='möglich'
             why=[f"Familiennamen beider Eheleute ({I[h][2]}–{I[w][2]})"]+(['Vorname'] if fn else [])+([f"Heimatort im Adressbuch «{o}»"] if tr else ['Heimatort im Adressbuch nicht genannt'])+([f"{src} nennt {r['municipality']} als "+('Wohn- oder Trauort' if src=='Eherodel' else 'Wohn- oder Taufort')] if atcity else [])
             L.append({'p':who,'g':g,'r':r['id'],'y':y,'m':r['municipality'],'t':r['text'],'why':why,'q':'ab','ev':ev[0],'ym':ym,'h':wed})
@@ -116,7 +124,9 @@ if __name__=='__main__':
         same=lambda x,z:ssim(I[x['p']][2],I[z['p']][2]) and fsim(I[x['p']][1],I[z['p']][1])
         other=lambda x,z:x['h'] and z['h'] and x['ym']!=z['ym'] or I[x['p']][13] and I[z['p']][13] and not fsim(I[x['p']][13],I[z['p']][13])      # two weddings or two fathers
         for x in B:
-            if x['g']=='möglich': continue
+            if x['g']=='möglich':
+                if any(z is not x and same(x,z) and not other(x,z) and (z['h'],len(P[z['p']]['ev']),z['p'])>(x['h'],len(P[x['p']]['ev']),x['p']) for z in B): del G[x['p'],e]
+                continue
             if any(z is not x and same(x,z) and other(x,z) for z in B): x['why']=x['why']+['mehrere Paare dieses Namens in den Rodeln']; x['tie']=1
             elif any(z is not x and same(x,z) and (z['h'],len(P[z['p']]['ev']),z['p'])>(x['h'],len(P[x['p']]['ev']),x['p']) for z in B): del G[x['p'],e]      # probably the same couple, not joined: keep the better documented one
         for x in B:

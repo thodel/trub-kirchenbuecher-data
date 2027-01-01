@@ -13,7 +13,7 @@ for k,e in E.items():
         g,b=who(k,'braeutigam'),who(k,'braut'); W[sur(split(g[1])[1]),sur(split(b[1])[1])].append((k,g,b))
 c=collections.Counter(); ex=[]
 for k,e in E.items():
-    if e[0]!='t' or e[1]!=19 or not e[16][1] or e[16][1]<'1853-01-20': continue
+    if e[0]!='t' or e[1] not in(18,19,20) or not e[16][1] or e[16][1]<'1853-01-20': continue
     f,m=who(k,'vater'),who(k,'mutter'); c['taufen mit trautag']+=1
     H=[w for w in W.get((sur(split(f[1])[1]),sur(split(m[1])[1])),()) if fsim(split(f[1])[0],split(w[1][1])[0]) and fsim(split(m[1])[0],split(w[2][1])[0])]
     if not H: c['paar nicht in 26/27']+=1; continue
