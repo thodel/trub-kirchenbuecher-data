@@ -98,6 +98,7 @@ async function vPerson(id) {
     if (to && IX.has(to)) return location.replace(href(to));
   }
   const p = IX.get(id), d = D[id]; if (!p) return nf();
+  const inTree = await rootOf(id).catch(() => null);
   document.title = `${p[VN]} ${p[FN]} · Kirchenbücher Trub`;
   const rel = k => d.rel.filter(r => r[0] === k).map(r => r[1]);
   const R = ROLE(), main = new Set(["kind", "verstorben", "braeutigam", "braut", "ehe_reg"]);
@@ -118,7 +119,7 @@ async function vPerson(id) {
   <h1 class="ptitle">${full(p)}</h1><p class="muted">${life(p)}${p[TYPES] === "r" ? " · " + T("nur aus dem Namensregister bekannt, das Jahr ist nach der Seitenzahl geschätzt", "known only from the name index; the year is estimated from the page number") : ""}</p>${warn()}
   <div class="person"><div>
     ${facts.length ? `<section class="pane"><dl class="facts">${facts.map(f => `<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join("")}</dl></section>` : ""}
-    <section class="pane"><h2>${T("Familie", "Family")}</h2>${par.length + kids.length + rel("partner").length + gp.length ? `<div class="fam">
+    <section class="pane"><h2>${T("Familie", "Family")}</h2>${inTree ? `<p><a href="#/tree/${id}">${T("Im Stammbaum zeigen", "Show in the family tree")} →</a></p>` : ""}${par.length + kids.length + rel("partner").length + gp.length ? `<div class="fam">
       ${gp.length ? `<div class="gen">${gp.join("")}</div>` : ""}${par.length ? `<div class="gen">${par.join("")}</div>` : ""}
       <div class="gen"><span class="kin self"><i>${T("diese Person", "this person")}</i>${name(p)}</span>${rel("partner").map(i => kin(i, T("Ehe", "marriage"))).join("")}</div>
       ${kids.length ? `<div class="gen">${kids.map(i => kin(i, T("Kind", "child"))).join("")}</div>` : ""}</div>` : `<p class="empty">${T("Keine Verwandten in den gelesenen Seiten.", "No relatives in the pages read.")}</p>`}
@@ -239,6 +240,40 @@ async function vLinks() {
 }
 
 /* ---------- reading test, about ---------- */
+/* ---------- family trees (scripts/genealogie.py) ---------- */
+const HOW = () => ({ v: T("Vater laut Eintrag", "father according to the entry"), u: T("Mutter laut Eintrag", "mother according to the entry"), n: T("Name, Name des Vaters und Alter passen, niemand sonst passt", "name, father’s name and age fit, and nobody else does"), m: T("dieselben vier Namen wie das Paar im Ehebuch", "the same four names as the couple in the marriage register"), p: T("Name, Vater, Alter und der Name des Ehepartners passen", "name, father, age and the spouse’s name fit") });
+const couple = (p, D) => { const s = [...new Set(D[p[ID]].rel.filter(r => r[0] === "partner").map(r => r[1]))].map(i => IX.get(i)).filter(Boolean); return s; };
+async function rootOf(id) { const G = await load("genealogy"); let i = id, n = 0; while (G.up[i] && n++ < 60) i = G.up[i][0]; return G.roots.find(r => r[0] === i) ? i : null; }
+async function vTrees(id, mark) {
+  const [, D, G] = await Promise.all([persons(), load("person"), load("genealogy")]);
+  if (id) {
+    const top = await rootOf(id), r = top && G.roots.find(x => x[0] === top); if (!r) return nf();
+    if (top !== id) mark = id;
+    const K = {}; for (const [i, u] of Object.entries(G.up)) (K[u[0]] ||= []).push(i);
+    const by = (a, b) => (IX.get(a)[BORN] || String(IX.get(a)[Y0] || 9999)).localeCompare(IX.get(b)[BORN] || String(IX.get(b)[Y0] || 9999)), R = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"], how = HOW();
+    const box = (i, g) => { const p = IX.get(i), u = G.up[i], add = u && u[1] !== "belegt", s = couple(p, D), all = (K[i] || []).sort(by), same = all.filter(k => "nmp".includes(G.up[k][2])), kids = all.filter(k => !"nmp".includes(G.up[k][2]));
+      return `<li class="${add ? "added" : ""}"><div class="tnode${i === mark ? " self" : ""}"${i === mark ? ' id="mark"' : ""}><span class="tg">${add ? "=" : R[g] || g}</span><span><a href="${href(i)}">${name(p)}</a> <small>${life(p)}</small>${s.length ? `<br><small>⚭ ${s.map(x => plink(x[ID])).join("; ")}</small>` : ""}${add ? `<br>${grade(u[1])} <small>${T("dieselbe Person", "the same person")}: ${how[u[2]]}</small>` : ""}</span></div>${all.length ? `<ul>${same.map(k => box(k, g)).join("")}${kids.map(k => box(k, g + 1)).join("")}</ul>` : ""}</li>`; };
+    const p = IX.get(top);
+    document.title = `${T("Stammbaum", "Family tree")} ${p[FN]} · Kirchenbücher`;
+    app.innerHTML = `<div class="lnav"><a href="#/trees">← ${T("alle Stammbäume", "all family trees")}</a><a href="#/trees?q=${encodeURIComponent(p[FN])}">${T("weitere der Familien", "others named")} ${esc(p[FN])}</a></div><h1>${T("Nachkommen von", "Descendants of")} ${name(p)}</h1>
+    <p class="muted">${r[4]} ${T("Generationen", "generations")} · ${num(r[3])} ${T("Personen", "persons")} · ${r[5]}–${r[6]}${r[7] + r[8] ? ` · ${r[7] + r[8]} ${T("ergänzte Verbindungen", "added links")}` : ""}</p>${warn()}
+    <p class="small muted">${T("Kinder stehen beim Vater, ohne bekannten Vater bei der Mutter. Töchter mit Familie sind verlinkt; ihre Kinder stehen im Stammbaum des Mannes. Fehlt jemand, heisst das nur, dass kein gelesener Eintrag ihn belegt. Gestrichelt: ergänzt, nicht aus einem Eintrag.", "Children are placed with the father, or with the mother if no father is known. Daughters with a family are linked; their children are in the husband’s tree. If someone is missing, that only means that no entry read so far attests them. Dashed: added, not stated in an entry.")}</p>
+    <div class="scroll"><ul class="tree">${box(top, 1)}</ul></div>`;
+    if (mark) $("#mark")?.scrollIntoView({ block: "center" });
+    return;
+  }
+  const q0 = mark || "", t = G.test, s = G.stat, w = t["möglich"] || {}, m = t.wahrscheinlich || {};
+  app.innerHTML = `<h1>${T("Stammbäume", "Family trees")}</h1><div class="prose"><p>${T(`${num(s.stammbaeume)} Stammbäume mit mindestens drei Generationen, aus den Eltern, Ehen und Kindern in den Einträgen. Oft ist die älteste Generation nur als Name des Grossvaters bekannt.`, `${num(s.stammbaeume)} family trees of at least three generations, built from the parents, marriages and children in the entries. The oldest generation is often known only as the grandfather’s name.`)}</p></div>
+  <div class="treeform"><input class="q" id="tq" type="search" value="${esc(q0)}" placeholder="${T("Familienname", "Family name")}" aria-label="${T("Familienname", "Family name")}"> <span class="seg" id="tg">${[3, 4, 5].filter(g => G.roots.some(r => r[4] >= g)).map(g => `<button type="button" data-g="${g}">${T("ab", "from")} ${g} ${T("Generationen", "generations")}</button>`).join("")}</span></div>
+  <p class="muted small" id="tc"></p><div class="scroll"><table class="scores"><thead><tr><th>${T("Stammvater oder Stammmutter", "Progenitor")}</th><th class="n">${T("Generationen", "Generations")}</th><th class="n">${T("Personen", "Persons")}</th><th class="n">${T("Jahre", "Years")}</th></tr></thead><tbody id="tl"></tbody></table></div><button class="pg" id="tm">${T("mehr", "more")}</button>
+  <h2>${T("Ergänzte Verbindungen", "Added links")}</h2><div class="prose"><p>${T(`Wer erst als Erwachsener erscheint, wird mit einer Taufe verbunden, wenn Name, Name des Vaters und Alter passen und niemand sonst passt. Die Stufe steht dabei. Die Regel wurde an ${num(m.faelle || 0)} Erwachsenen geprüft, deren Taufe über ein Datum bekannt ist. Mit dem Namen des Vaters allein blieb bei ${num(w.eindeutig || 0)} genau eine Taufe übrig. Entfernt man zur Probe die richtige, findet die Regel bei ${num(w.falsch_ohne_richtige || 0)} trotzdem eine andere: So oft kann sie danebenliegen, wenn die richtige Taufe fehlt. Solche Verbindungen heissen darum nur «möglich».`, `Someone who first appears as an adult is linked to a baptism if name, father’s name and age fit and nobody else does. The grade is given. The rule was tested on ${num(m.faelle || 0)} adults whose baptism is known from a date. With the father’s name alone exactly one baptism remained for ${num(w.eindeutig || 0)}. When the right one is taken away, the rule still finds another for ${num(w.falsch_ohne_richtige || 0)}: that is how often it can go wrong if the right baptism is missing. Such links are therefore only called “possible”.`)}</p></div>`;
+  let g = 3, n = 60; const key = r => fold(`${r[2]} ${r[1]}`);
+  const draw = () => { const q = fold($("#tq").value.trim()), L = G.roots.filter(r => r[4] >= g && (!q || key(r).includes(q)));
+    $$("#tg button").forEach(b => b.classList.toggle("on", +b.dataset.g === g)); $("#tc").textContent = `${num(L.length)} ${T("Stammbäume", "family trees")}`; $("#tm").hidden = L.length <= n;
+    $("#tl").innerHTML = L.slice(0, n).map(r => { const p = IX.get(r[0]), s = couple(p, D)[0]; return `<tr><td><a href="#/tree/${r[0]}">${name(p)}</a>${s ? ` ⚭ ${name(s)}` : ""}</td><td class="n">${r[4]}</td><td class="n">${num(r[3])}</td><td class="n">${r[5]}–${r[6]}</td></tr>`; }).join(""); };
+  $("#tq").oninput = () => { n = 60; draw(); }; $$("#tg button").forEach(b => b.onclick = () => { g = +b.dataset.g; n = 60; draw(); }); $("#tm").onclick = () => { n += 120; draw(); }; draw();
+}
+
 async function vTest() {
   const [q] = await Promise.all([load("quality"), persons()]), s = q.stat, c = q.q, pc = (a, b) => b ? Math.round(100 * a / b) + " %" : "–", V = q.vergleich;
   const reg = Object.values(c.register).reduce((a, r) => { for (const k in r) a[k] = (a[k] || 0) + r[k]; return a; }, {}), re = c.register_eintrag;
@@ -281,10 +316,10 @@ async function route(keep) {
   document.title = "Kirchenbücher Trub · Personen"; document.documentElement.lang = lang;
   $$("[data-de]").forEach(e => e.textContent = e.dataset[lang]); $$("[data-lang]").forEach(b => { b.classList.toggle("on", b.dataset.lang === lang); b.setAttribute("aria-pressed", b.dataset.lang === lang); });
   $(".foot").textContent = T("Bilder: Staatsarchiv des Kantons Bern, K Trub 1–32 · Lesungen: maschinell, ungeprüft", "Images: State Archives of the Canton of Bern, K Trub 1–32 · Readings: machine-made, unchecked");
-  const nav = { "": "persons", person: "persons", entry: "entries" }[a[0]] ?? a[0]; $$("[data-nav]").forEach(n => n.classList.toggle("on", n.dataset.nav === nav));
+  const nav = { "": "persons", person: "persons", tree: "trees", entry: "entries" }[a[0]] ?? a[0]; $$("[data-nav]").forEach(n => n.classList.toggle("on", n.dataset.nav === nav));
   if (a[0] !== "entry") { state.osd?.destroy(); state.osd = null; }
   try {
-    await ({ "": () => vPersons(params), person: () => vPerson(a[1]), entry: () => vEntry(a[1], a[2]), entries: () => vEntries(params), families: vFamilies, places: () => vPlaces(a[1]), links: vLinks, test: vTest, about: vAbout }[a[0]] || nf)();
+    await ({ "": () => vPersons(params), person: () => vPerson(a[1]), entry: () => vEntry(a[1], a[2]), entries: () => vEntries(params), families: vFamilies, trees: () => vTrees(null, params.get("q")), tree: () => vTrees(a[1]), places: () => vPlaces(a[1]), links: vLinks, test: vTest, about: vAbout }[a[0]] || nf)();
   } catch (err) { console.error(err); if (my === tok) app.innerHTML = `<p class="note-box">${T("Die Daten konnten nicht geladen werden.", "The data could not be loaded.")} ${esc(err.message)}</p>`; }
   if (keep !== true) scrollTo(0, 0);
 }

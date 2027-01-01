@@ -19,6 +19,19 @@ class Data(unittest.TestCase):
         self.assertTrue(set(J['places'])<=K); self.assertEqual({i for l in J['places'].values() for i in l}-set(range(len(J['rows']))),set())
         for x in J['rows']: self.assertIn(x[4],('sicher','wahrscheinlich')); self.assertTrue(x[7].endswith(f'#/e/{x[1]}/1'))
         for l in J['places'].values(): self.assertEqual(len(l),len({J['rows'][i][1] for i in l}))
+    def test_genealogy(self):
+        G=json.loads((R/'site/data/genealogy.json').read_text()); up=G['up']; born={p[0]:p[5] for p in json.loads((R/'site/data/persons.json').read_text())}; ids=set(born)
+        self.assertTrue(G['roots'])
+        for r in G['roots']: self.assertIn(r[0],ids); self.assertNotIn(r[0],up); self.assertGreaterEqual(r[4],3)
+        tops={r[0] for r in G['roots']}
+        for i,u in up.items():
+            self.assertIn(i,ids); self.assertIn(u[1],('belegt','wahrscheinlich','möglich')); self.assertEqual(u[1]=='belegt',u[2] in 'vu')
+            if u[2] in 'vu':                                                          # ages between parent and child are possible
+                b,c=born.get(u[0],''),born.get(i,'')
+                if b and c: self.assertTrue(15<=int(c[:4])-int(b[:4])<=75,(u[0],i))
+            j,n=i,0
+            while j in up: j=up[j][0]; n+=1; self.assertLess(n,40,i)      # no circle, every line ends at a progenitor
+            self.assertIn(j,tops)
     def test_relations_are_mutual(self):
         back={'vater':'kind','mutter':'kind','partner':'partner','pate':'patenkind','patin':'patenkind'}
         for i,x in self.X.items():

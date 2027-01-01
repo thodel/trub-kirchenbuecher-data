@@ -555,3 +555,15 @@ table.scores { margin: 8px 0 18px; }
 .noimgpane .imgpane { position: static; }
 
 .court{margin:18px 0 26px}.court summary{cursor:pointer;font-weight:600;padding:6px 0}.courtlist{list-style:none;padding:0;margin:0}.courtlist li{padding:5px 0;border-top:1px solid color-mix(in srgb,currentColor 14%,transparent)}
+
+/* family trees */
+.tree, .tree ul { list-style: none; margin: 0; padding: 0; }
+.tree ul { margin-left: 13px; padding-left: 15px; border-left: 1px solid var(--line); }
+.tree li { margin: 6px 0; }
+.tree li.added > .tnode { border-style: dashed; }
+.tnode { display: inline-flex; gap: 9px; align-items: baseline; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 5px 11px; min-width: 210px; max-width: 560px; }
+.tnode.self { border: 2px solid var(--brand); }
+.tnode .tg { color: var(--muted); font-size: .8rem; min-width: 1.5em; }
+.treeform { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 6px; }
+.treeform input { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 7px 11px; min-width: 220px; }
+.treeform .seg { align-self: center; }

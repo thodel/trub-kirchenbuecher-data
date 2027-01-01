@@ -35,6 +35,7 @@ sind; liegen sie lokal in `site/img/`, zeigt der Viewer sie unter `localhost` an
 | `scripts/compare.py` | zwei Leser im Vergleich (Abweichung, nie Qualität) |
 | `scripts/link_vs.py` | Treffer in Vernetzte Schweiz → `links/vernetzte_schweiz.json` |
 | `scripts/link_gericht.py` | Einträge der Turmbücher und Chorgerichtsmanuale, die einen Ort nennen (Orte, keine Personen) → `site/data/gericht.json` |
+| `scripts/genealogie.py` | Stammbäume ab drei Generationen; ergänzte Verbindungen mit Stufe und Probe → `genealogy.json` |
 | `scripts/finish.py` | `vs.json`, `quality.json` |
 | `scripts/images.py` | Seitenbilder für den Viewer → `site/img/` (nicht im Repo, Rechte ungeklärt) |
 | `ops/fetch_transkribus.py` | Abruf der Aufnahmen auf tei |
