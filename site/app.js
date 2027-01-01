@@ -205,11 +205,20 @@ async function vFamilies() {
   ${Object.entries(by).map(([c, l]) => `<h2 id="L${c}" style="scroll-margin-top:70px">${c}</h2><ul class="cols">${l.map(it).join("")}</ul>`).join("")}`;
   $$(".letters button").forEach(b => b.onclick = () => $("#L" + b.dataset.c).scrollIntoView({ behavior: "smooth" }));
 }
+/* court entries naming the place (scripts/link_gericht.py): on pages of places only, never on those of persons */
+function court(J, k) {
+  const l = (J.places[k] || []).map(i => J.rows[i]); if (!l.length) return "";
+  const SRC = { turm: T("Turmbücher", "Turmbücher (interrogations)"), chor: T("Chorgerichtsmanuale", "Chorgerichtsmanuale (consistory)") };
+  const row = r => `<li><small>${r[2] || T("ohne Jahr", "undated")}</small> <a href="${esc(r[7])}" target="_blank" rel="noopener">${esc(r[3] || r[1])}</a>${r[6] ? ` <small class="muted">${esc(r[6])}</small>` : ""}${r[4] !== "sicher" ? ` <small class="muted" title="${esc(r[5])}">${T("wahrscheinlich: ", "probable: ")}${esc(r[5])}</small>` : ""}</li>`;
+  return `<section class="court"><h2>${T("Vor Gericht", "In court")}</h2><p class="muted">${T("Gerichtseinträge in Bern, die diesen Ort nennen, 16. bis 18. Jahrhundert. Verknüpft ist der Ort, nicht die Person: Ein gleicher Familienname belegt keine Verwandtschaft. Alles maschinell gelesen und ungeprüft.", "Court entries in Bern that name this place, 16th to 18th century. The link is to the place, not to a person: a shared family name proves no kinship. All machine-read and unchecked.")}</p>
+  ${["turm", "chor"].map(s => { const m = l.filter(r => r[0] === s).sort((a, b) => (a[2] || 9999) - (b[2] || 9999)); return m.length ? `<details${m.length < 12 ? " open" : ""}><summary>${SRC[s]} <small>${m.length}</small></summary><ul class="courtlist">${m.map(row).join("")}</ul></details>` : ""; }).join("")}</section>`;
+}
 async function vPlaces(k) {
   const [L] = await Promise.all([load("places"), persons()]); const vs = await load("vs");
   if (k) {
     const x = L.find(z => z.k === k); if (!x) return nf();
-    app.innerHTML = `<div class="lnav"><a href="#/places">← ${T("Höfe und Orte", "Farms and places")}</a></div><h1>${esc(x.n)}</h1><p class="muted">${x.f.length > 1 ? T("Schreibungen: ", "Spellings: ") + x.f.map(esc).join(", ") : ""}</p><div class="list">${x.p.map(i => IX.get(i)).sort((a, b) => (a[Y0] || 9999) - (b[Y0] || 9999)).slice(0, 400).map(p => prow(p, vs)).join("")}</div>${x.p.length > 400 ? `<p class="muted">${T("Gezeigt sind die ersten 400.", "Showing the first 400.")}</p>` : ""}`;
+    const J = await load("gericht").catch(() => ({ rows: [], places: {} }));
+    app.innerHTML = `<div class="lnav"><a href="#/places">← ${T("Höfe und Orte", "Farms and places")}</a></div><h1>${esc(x.n)}</h1><p class="muted">${x.f.length > 1 ? T("Schreibungen: ", "Spellings: ") + x.f.map(esc).join(", ") : ""}</p>${court(J, x.k)}<div class="list">${x.p.map(i => IX.get(i)).sort((a, b) => (a[Y0] || 9999) - (b[Y0] || 9999)).slice(0, 400).map(p => prow(p, vs)).join("")}</div>${x.p.length > 400 ? `<p class="muted">${T("Gezeigt sind die ersten 400.", "Showing the first 400.")}</p>` : ""}`;
     return;
   }
   app.innerHTML = `<h1>${T("Höfe und Orte", "Farms and places")}</h1><p class="intro">${T("Wohnorte und Heimatorte, wie sie in den gelesenen Einträgen stehen. Ähnliche Schreibungen sind zusammengefasst, auf einer Karte verortet sind sie nicht.", "Places of residence and origin as given in the entries read. Similar spellings are grouped; nothing is located on a map yet.")}</p>

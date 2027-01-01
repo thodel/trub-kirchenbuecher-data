@@ -14,6 +14,11 @@ class Data(unittest.TestCase):
             if e[14]: self.assertIn(e[14],self.E)
         for i,x in self.X.items():
             for _,b,ev in x['rel']: self.assertIn(b,self.P); self.assertTrue(all(v in self.E for v in ev))
+    def test_court_entries_are_tied_to_places_only(self):
+        J=D('gericht'); K={x['k'] for x in D('places')}
+        self.assertTrue(set(J['places'])<=K); self.assertEqual({i for l in J['places'].values() for i in l}-set(range(len(J['rows']))),set())
+        for x in J['rows']: self.assertIn(x[4],('sicher','wahrscheinlich')); self.assertTrue(x[7].endswith(f'#/e/{x[1]}/1'))
+        for l in J['places'].values(): self.assertEqual(len(l),len({J['rows'][i][1] for i in l}))
     def test_relations_are_mutual(self):
         back={'vater':'kind','mutter':'kind','partner':'partner','pate':'patenkind','patin':'patenkind'}
         for i,x in self.X.items():

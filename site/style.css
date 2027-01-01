@@ -553,3 +553,5 @@ table.scores td.n, table.scores th.n { text-align: right; }
 table.scores { margin: 8px 0 18px; }
 :focus-visible { outline: 2px solid var(--chip-on); outline-offset: 2px; }
 .noimgpane .imgpane { position: static; }
+
+.court{margin:18px 0 26px}.court summary{cursor:pointer;font-weight:600;padding:6px 0}.courtlist{list-style:none;padding:0;margin:0}.courtlist li{padding:5px 0;border-top:1px solid color-mix(in srgb,currentColor 14%,transparent)}
