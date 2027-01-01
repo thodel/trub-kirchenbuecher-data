@@ -7,8 +7,9 @@ Added here, never written into persons: an adult without baptism is probably the
   * forename, surname and father's name fit, the mother's too where known («wahrscheinlich»; father alone: «möglich»),
   * the age fits (16-45 at the first wedding, 16-50 at the first child), the child did not die before, has no other family,
   * and nobody else fits, in either direction. Several such adults, each with a spouse of the same name, are one couple («wahrscheinlich»).
-The rule is tested on adults whose baptism is known from a date: how often it finds the right one, and how often it finds
-somebody when the right one is taken away (result in genealogy.json, shown on the site)."""
+Parents at a baptism are probably the couple of the marriage register if it knows only one with the same four names («wahrscheinlich»).
+The rules are tested on adults whose baptism is known from a date: how often it finds the right one, and how often it finds
+somebody when the right one is taken away and on baptisms that state the parents' wedding day (result in genealogy.json, shown on the site)."""
 import json,collections,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]; sys.path.insert(0,str(ROOT/'scripts')); from names import fsim,ssim
@@ -84,11 +85,24 @@ for b,Y in claim.items():
     if len(sp)==1: same[Y[0]]=[b,want[Y[0]][1],'n']
     elif all(any(similar(x,z) for x in sp[0] for z in s) for s in sp[1:]):      # several mentions, each with a spouse of the same name: one couple
         for y in Y: same[y]=[b,'wahrscheinlich','p']
-# couples the build calls possible: parents at a baptism = one wedding only
+# couples the build calls possible: the register knows one wedding only with the four names of the parents at a baptism
 ml={x:m[0] for x,d in D.items() for m in d.get('ml',[])[:1] if len(d['ml'])==1 and ';' not in m[2] and m[0] in P}
-mc=collections.Counter(ml.values())
+def nm(e,ro): return next((ynames(x[0]) for x in e[13] if x[1]==ro and x[0] in P),None)
+W=collections.defaultdict(list); c=collections.Counter()
+for e in E.values():
+    if e[0]=='e' and e[6]:
+        a,b=nm(e,'braeutigam'),nm(e,'braut')
+        if a and b and all(a+b): W[a[1][:2]].append((e[6],e[5],a,b))
+for e in E.values():                                    # test: baptisms that state the parents' wedding day
+    if e[0]!='t' or not e[6] or len(e[16][1] or '')<10: continue
+    f,m=nm(e,'vater'),nm(e,'mutter')
+    if not f or not m or not all(f+m): continue
+    C={x[1]:x for x in W[f[1][:2]] if -1<=e[6]-x[0]<=25 and similar(f,x[2]) and similar(m,x[3])}
+    c['faelle']+=1
+    if len(C)==1: x=[*C.values()][0]; c['eindeutig']+=1; c['richtig']+=abs(x[0]-int(e[16][1][:4]))<=1
+T['paar']=dict(c)
 for x,y in ml.items():
-    if x not in same and x not in bapt and mc[y]==1 and not rel(x,'vater') and not (P[x][BORN] and P[y][BORN] and P[x][BORN][:4]!=P[y][BORN][:4]): same[x]=[y,'möglich','m']
+    if x not in same and x not in bapt and not rel(x,'vater') and not (P[x][BORN] and P[y][BORN] and P[x][BORN][:4]!=P[y][BORN][:4]): same[x]=[y,'wahrscheinlich','m']
 # ---- forest: every person hangs on the same person found earlier, else on the father, else on the mother
 up={}
 for i in P:
