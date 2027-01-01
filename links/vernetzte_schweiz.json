@@ -89,29 +89,6 @@
   ]
  },
  {
-  "p": "19-0035r-5-1",
-  "e": "ede2d8fe50c",
-  "g": "sicher",
-  "why": [
-   "Familiennamen beider Eheleute (Beer–Matthys)",
-   "Vorname",
-   "Heimatort im Adressbuch «Trueb, Bern»",
-   "Taufrodel nennt Basel als Wohn- oder Taufort"
-  ],
-  "m": "Basel",
-  "q": "ab",
-  "ev": "19-0035r-5",
-  "ym": 1855,
-  "h": false,
-  "r": [
-   [
-    1870,
-    "basel:1870-einwohner-018-E012",
-    "615 Beer-Mathys, Heinrich, Taglöhner, v. Trueb, Bern, 5 in der Breite."
-   ]
-  ]
- },
- {
   "p": "19-0080r-5-1",
   "e": "e59ea28e14a",
   "g": "sicher",
@@ -124,7 +101,7 @@
   "m": "Basel",
   "q": "ab",
   "ev": "19-0080r-5",
-  "ym": 1857,
+  "ym": 1847,
   "h": false,
   "r": [
    [
@@ -430,7 +407,7 @@
   ]
  },
  {
-  "p": "19-0132r-2-2",
+  "p": "26-0070l-2-3",
   "e": "e810c545a18",
   "g": "wahrscheinlich",
   "why": [
@@ -440,36 +417,14 @@
   ],
   "m": "Basel",
   "q": "ab",
-  "ev": "19-0132r-2",
-  "ym": 1860,
-  "h": false,
+  "ev": "26-0070l-2",
+  "ym": 1859,
+  "h": true,
   "r": [
    [
     1865,
     "basel:1865-einwohner-413-E011",
     "6388 — =Schaub, Maria, Näherin, v. Lauperswylviertel, Bern. 14 Untere Rebgasse."
-   ]
-  ]
- },
- {
-  "p": "19-0134r-3-1",
-  "e": "ede2d8fe50c",
-  "g": "wahrscheinlich",
-  "why": [
-   "Familiennamen beider Eheleute (Beer–Mathys)",
-   "Vorname",
-   "Heimatort im Adressbuch «Trueb, Bern»"
-  ],
-  "m": "Basel",
-  "q": "ab",
-  "ev": "19-0134r-3",
-  "ym": 1860,
-  "h": false,
-  "r": [
-   [
-    1870,
-    "basel:1870-einwohner-018-E012",
-    "615 Beer-Mathys, Heinrich, Taglöhner, v. Trueb, Bern, 5 in der Breite."
    ]
   ]
  },
@@ -487,28 +442,6 @@
   "ev": "26-0100l-4",
   "ym": 1862,
   "h": true,
-  "r": [
-   [
-    1870,
-    "basel:1870-einwohner-148-E030",
-    "227 — =Witzig, J. Peter, Lohnkutscher, v. Trueb, Bern, 47 Steinenvorstadt."
-   ]
-  ]
- },
- {
-  "p": "30-0131l-10-1",
-  "e": "e02730e169c",
-  "g": "wahrscheinlich",
-  "why": [
-   "Familiennamen beider Eheleute (Röthlisberger–Witzig)",
-   "Vorname",
-   "Heimatort im Adressbuch «Trueb, Bern»"
-  ],
-  "m": "Basel",
-  "q": "ab",
-  "ev": "30-0131l-10",
-  "ym": 1862,
-  "h": false,
   "r": [
    [
     1870,
@@ -540,55 +473,6 @@
   ]
  },
  {
-  "p": "r26-134-3648-0",
-  "e": "e810c545a18",
-  "g": "wahrscheinlich",
-  "why": [
-   "Familiennamen beider Eheleute (Zürcher–Schaub)",
-   "Vorname",
-   "Heimatort im Adressbuch «Lauperswylviertel, Bern»"
-  ],
-  "m": "Basel",
-  "q": "ab",
-  "ev": "r26-134-3648",
-  "ym": 1859,
-  "h": true,
-  "r": [
-   [
-    1865,
-    "basel:1865-einwohner-413-E011",
-    "6388 — =Schaub, Maria, Näherin, v. Lauperswylviertel, Bern. 14 Untere Rebgasse."
-   ]
-  ]
- },
- {
-  "p": "r27-70-5145-1",
-  "e": "e2fa3a2e8bc",
-  "g": "möglich",
-  "why": [
-   "Familiennamen beider Eheleute (Scheidegger–Roth)",
-   "Vorname",
-   "Heimatort im Adressbuch nicht genannt"
-  ],
-  "m": "Aarau",
-  "q": "ab",
-  "ev": "r27-70-5145",
-  "ym": 1868,
-  "h": true,
-  "r": [
-   [
-    1913,
-    "aarau:1913-berufe-256-L016",
-    "*Scheidegger-Roth, Joh. Ulr. Holzmarkt 320."
-   ],
-   [
-    1913,
-    "aarau:1913-einwohner-204-L010",
-    "*Scheidegger-Roth, Johann Ulrich, Ursenbach (Bern). Milch-, Butterund Käsehandlung. Holzmarkt 320."
-   ]
-  ]
- },
- {
   "p": "11-0030r-1-1",
   "e": "eb0cc4f23ae",
   "g": "möglich",
@@ -600,7 +484,7 @@
   "m": "Basel",
   "q": "ab",
   "ev": "11-0030r-1",
-  "ym": 1840,
+  "ym": 1839,
   "h": false,
   "r": [
    [
@@ -622,13 +506,58 @@
   "m": "Basel",
   "q": "ab",
   "ev": "11-0030r-1",
-  "ym": 1840,
+  "ym": 1839,
   "h": false,
   "r": [
    [
     1884,
     "basel:1884-einwohner-035-E052",
     "— -Baumgartner Joh., Tagl., 214 Isteinerstr."
+   ]
+  ]
+ },
+ {
+  "p": "26-0006l-7-0",
+  "e": "ee6a976e9dd",
+  "g": "möglich",
+  "why": [
+   "Familiennamen beider Eheleute (Jung–Baumgartner)",
+   "Vorname",
+   "Heimatort im Adressbuch nicht genannt",
+   "Eherodel nennt Basel als Wohn- oder Trauort"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "26-0006l-7",
+  "ym": 1853,
+  "h": true,
+  "r": [
+   [
+    1862,
+    "basel:1862-gebaeude-241-L005",
+    "Jung-Baumgartner, Jacob, Ziegler"
+   ]
+  ]
+ },
+ {
+  "p": "26-0067l-7-3",
+  "e": "ee009f04d4d",
+  "g": "möglich",
+  "why": [
+   "Familiennamen beider Eheleute (Beer–Hofmann)",
+   "Vorname",
+   "Heimatort im Adressbuch nicht genannt"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "19-0132l-2",
+  "ym": 1859,
+  "h": true,
+  "r": [
+   [
+    1884,
+    "basel:1884-einwohner-020-E024",
+    "— -Hofmann Wwe. Anna Maria, Part., 69 Mönchensteinerstr."
    ]
   ]
  },
@@ -677,14 +606,13 @@
   "why": [
    "Familiennamen beider Eheleute (Weiß–Brefin)",
    "Vorname",
-   "Heimatort im Adressbuch nicht genannt",
-   "Eherodel nennt Basel als Wohn- oder Trauort"
+   "Heimatort im Adressbuch nicht genannt"
   ],
   "m": "Basel",
   "q": "ab",
   "ev": "26-0118r-2",
-  "ym": 1863,
-  "h": true,
+  "ym": 1845,
+  "h": false,
   "r": [
    [
     1868,
@@ -842,6 +770,810 @@
     1906,
     "basel:1906-einwohner-524-E005",
     "— (-Spahn) Christ., Pfründer, 2 Hebelstr."
+   ]
+  ]
+ },
+ {
+  "p": "27-0070r-5-2",
+  "e": "e0c91e0b729",
+  "g": "möglich",
+  "why": [
+   "Familiennamen beider Eheleute (Zimmerli–Müller)",
+   "Vorname",
+   "Heimatort im Adressbuch nicht genannt"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "27-0070r-5",
+  "ym": 1870,
+  "h": true,
+  "r": [
+   [
+    1902,
+    "basel:1902-einwohner-557-E067",
+    "— gesch. Müller Verena Sophie Rosa, 66 Eulerstr."
+   ],
+   [
+    1902,
+    "basel:1902-einwohner-559-E067",
+    "— gesch. Müller Verena Sophie Rosa, 66 Eulerstr."
+   ],
+   [
+    1903,
+    "basel:1903-einwohner-580-E057",
+    "— gesch. Müller Verena Sophie Rosa, 66 Eulerstr."
+   ],
+   [
+    1904,
+    "basel:1904-einwohner-594-E022",
+    "— gesch. Müller Verena Sophie Rosa, 66 Eulerstr."
+   ]
+  ]
+ },
+ {
+  "p": "27-0070r-5-2",
+  "e": "ea5216bbe7a",
+  "g": "möglich",
+  "why": [
+   "Familiennamen beider Eheleute (Zimmerli–Müller)",
+   "Vorname",
+   "Heimatort im Adressbuch nicht genannt"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "27-0070r-5",
+  "ym": 1870,
+  "h": true,
+  "r": [
+   [
+    1910,
+    "basel:1910-einwohner-473-E067",
+    "— gesch. Müller Verena Sophie, Gouvernante, 6 Schönbeinstr."
+   ],
+   [
+    1911,
+    "basel:1911-einwohner-487-E007",
+    "— gesch. Müller Verena Sophie, Gouvernante, 6 Schönbeinstr."
+   ],
+   [
+    1912,
+    "basel:1912-einwohner-501-E033",
+    "— gesch. Müller Verena Sophie, Gouvernante, 6 Schönbeinstr."
+   ]
+  ]
+ },
+ {
+  "p": "27-0071r-4-0",
+  "e": "ed37c5e9adf",
+  "g": "möglich",
+  "why": [
+   "Familiennamen beider Eheleute (Dreier–Gertsch)",
+   "Vorname",
+   "Heimatort im Adressbuch nicht genannt"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "27-0071r-4",
+  "ym": 1870,
+  "h": true,
+  "r": [
+   [
+    1887,
+    "basel:1887-einwohner-068-E047",
+    "Dreier-Gertsch Sam., Käsesalzer, 25 Aeschen vorst."
+   ],
+   [
+    1888,
+    "basel:1888-einwohner-068-E005",
+    "Dreier-Gertsch Sam., Käsesalzer, 25 Aeschenvorst."
+   ],
+   [
+    1889,
+    "basel:1889-einwohner-069-E021",
+    "— -Gertsch Sam., Käsesalzer, 25 Aeschenvorst."
+   ],
+   [
+    1890,
+    "basel:1890-einwohner-072-E042",
+    "— Gertsch Sam., Käsesalzer, 25 Aeschen vorst."
+   ],
+   [
+    1891,
+    "basel:1891-einwohner-073-E065",
+    "Dreier-Gertsch Sam., Käsesalzer, 25 Aeschenvorst."
+   ]
+  ]
+ },
+ {
+  "p": "27-0085r-3-0",
+  "e": "eb1aa71ae4c",
+  "g": "möglich",
+  "why": [
+   "Familiennamen beider Eheleute (Hofer–Fuhrer)",
+   "Vorname",
+   "Heimatort im Adressbuch nicht genannt"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "27-0085r-3",
+  "ym": 1871,
+  "h": true,
+  "r": [
+   [
+    1902,
+    "basel:1902-einwohner-217-E003",
+    "— -Fuhrer Christ., Tagl., 15 Sattelg."
+   ]
+  ]
+ },
+ {
+  "p": "27-0085r-3-0",
+  "e": "ede1f4e4ffb",
+  "g": "möglich",
+  "why": [
+   "Familiennamen beider Eheleute (Hofer–Fuhrer)",
+   "Vorname",
+   "Heimatort im Adressbuch nicht genannt"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "27-0085r-3",
+  "ym": 1871,
+  "h": true,
+  "r": [
+   [
+    1903,
+    "basel:1903-einwohner-227-E057",
+    "— -Fuhrer Christ., Tagl., 31 Rebg."
+   ]
+  ]
+ },
+ {
+  "p": "27-0099r-3-4",
+  "e": "e571a738210",
+  "g": "möglich",
+  "why": [
+   "Familiennamen beider Eheleute (Bürgin–Wiesner)",
+   "Vorname",
+   "Heimatort im Adressbuch nicht genannt"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "27-0099r-3",
+  "ym": 1854,
+  "h": false,
+  "r": [
+   [
+    1877,
+    "basel:1877-einwohner-039-E055",
+    "— -Wiesner Jacob, Coiffeur, Cigarren- und Tabakdetailant, 21 Clarastr."
+   ]
+  ]
+ },
+ {
+  "p": "27-0105r-7-0",
+  "e": "e89d7ca9135",
+  "g": "möglich",
+  "why": [
+   "Familiennamen beider Eheleute (Baumgartner–Martin)",
+   "Vorname",
+   "Heimatort im Adressbuch nicht genannt"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "27-0105r-7",
+  "ym": 1872,
+  "h": true,
+  "r": [
+   [
+    1908,
+    "basel:1908-einwohner-042-E009",
+    "— -Martin Karl, Elektromonteur, 165 Oetlingerstr."
+   ],
+   [
+    1909,
+    "basel:1909-einwohner-050-E061",
+    "— -Martin Karl, Elektromonteur, 165 Oetligerstr."
+   ],
+   [
+    1910,
+    "basel:1910-einwohner-047-E098",
+    "— -Martin Karl, Elektromonteur, 14 Schliengerw."
+   ],
+   [
+    1911,
+    "basel:1911-einwohner-048-E060",
+    "— -Martin Karl, Elektromonteur, 14 Schliengerw."
+   ],
+   [
+    1912,
+    "basel:1912-einwohner-051-E041",
+    "— -Martin Karl, Elektromonteur, 129 Hammerstr."
+   ],
+   [
+    1913,
+    "basel:1913-einwohner-051-E068",
+    "— -Martin Karl, Elektromonteur, 129 Hammerstr."
+   ]
+  ]
+ },
+ {
+  "p": "27-0113r-2-0",
+  "e": "ea5ac5b7f86",
+  "g": "möglich",
+  "why": [
+   "Familiennamen beider Eheleute (Walther–Jakob)",
+   "Vorname",
+   "Heimatort im Adressbuch nicht genannt"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "27-0113r-2",
+  "ym": 1872,
+  "h": true,
+  "r": [
+   [
+    1911,
+    "basel:1911-einwohner-459-E001",
+    "Walther-Jakob Jakob, Zollvisiteur, 245 Dornacherstr."
+   ],
+   [
+    1912,
+    "basel:1912-einwohner-472-E030",
+    "— -Jakob Jakob, Zollvisiteur, 245 Dornacherstr."
+   ],
+   [
+    1913,
+    "basel:1913-einwohner-487-E046",
+    "— -Jakob Jakob, Zollvisiteur, 245 Dornacherstr."
+   ],
+   [
+    1914,
+    "basel:1914-einwohner-499-E023",
+    "— -Jakob Jakob, Zollvisiteur, 245 Dornacherstr."
+   ]
+  ]
+ },
+ {
+  "p": "27-0114r-4-0",
+  "e": "ee701613e84",
+  "g": "möglich",
+  "why": [
+   "Familiennamen beider Eheleute (Joss–Zürcher)",
+   "Vorname",
+   "Heimatort im Adressbuch nicht genannt"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "27-0114r-4",
+  "ym": 1873,
+  "h": true,
+  "r": [
+   [
+    1910,
+    "basel:1910-einwohner-217-E019",
+    "— Zürcher Joh., Postillon, 11 Baumgartenweg."
+   ]
+  ]
+ },
+ {
+  "p": "27-0114r-4-0",
+  "e": "e0405a4fac3",
+  "g": "möglich",
+  "why": [
+   "Familiennamen beider Eheleute (Joss–Zürcher)",
+   "Vorname",
+   "Heimatort im Adressbuch nicht genannt"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "27-0114r-4",
+  "ym": 1873,
+  "h": true,
+  "r": [
+   [
+    1911,
+    "basel:1911-einwohner-222-E003",
+    "-Zürcher Joh., Postillon, 99 Neuweilerstr."
+   ],
+   [
+    1912,
+    "basel:1912-einwohner-228-E096",
+    "— -Zürcher Joh., Postillon, 99 Neuweilerstr."
+   ],
+   [
+    1913,
+    "basel:1913-einwohner-236-E009",
+    "— Zürcher Joh., Postillon, 99 Neuweilerstr."
+   ]
+  ]
+ },
+ {
+  "p": "27-0114r-4-0",
+  "e": "ebb2aee9df5",
+  "g": "möglich",
+  "why": [
+   "Familiennamen beider Eheleute (Joss–Zürcher)",
+   "Vorname",
+   "Heimatort im Adressbuch nicht genannt"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "27-0114r-4",
+  "ym": 1873,
+  "h": true,
+  "r": [
+   [
+    1914,
+    "basel:1914-einwohner-240-E057",
+    "— -Zürcher Joh., Postillon, 145 Holeestr."
+   ]
+  ]
+ },
+ {
+  "p": "27-0116l-7-0",
+  "e": "ea0148e0ecb",
+  "g": "möglich",
+  "why": [
+   "Familiennamen beider Eheleute (Vögelin–Beer)",
+   "Vorname",
+   "Heimatort im Adressbuch nicht genannt"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "27-0116l-7",
+  "ym": 1873,
+  "h": true,
+  "r": [
+   [
+    1895,
+    "basel:1895-einwohner-387-E044",
+    "— -Beer Emil, Fahrkn., 16 Drahtzugstr."
+   ]
+  ]
+ },
+ {
+  "p": "27-0117r-6-0",
+  "e": "e60cdd61388",
+  "g": "möglich",
+  "why": [
+   "Familiennamen beider Eheleute (Hinnen–Müller)",
+   "Vorname",
+   "Heimatort im Adressbuch nicht genannt",
+   "Eherodel nennt Basel als Wohn- oder Trauort"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "27-0117r-6",
+  "ym": 1873,
+  "h": true,
+  "r": [
+   [
+    1877,
+    "basel:1877-einwohner-096-E010",
+    "Hinnen-Müller Eduard, Schlosserges., 31 Sternengässl."
+   ],
+   [
+    1880,
+    "basel:1880-einwohner-110-E021",
+    "Hinnen-Müller Eduard, Schlossergeselle, 2 Weisseg."
+   ],
+   [
+    1883,
+    "basel:1883-einwohner-119-E019",
+    "— -Müller Eduard, Schlosserges., 2 Weisseg."
+   ]
+  ]
+ },
+ {
+  "p": "27-0124l-7-0",
+  "e": "ec9c1725669",
+  "g": "möglich",
+  "why": [
+   "Familiennamen beider Eheleute (Ramseier–Jost)",
+   "Vorname",
+   "Heimatort im Adressbuch nicht genannt",
+   "Eherodel nennt Basel als Wohn- oder Trauort"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "27-0124l-7",
+  "ym": 1873,
+  "h": true,
+  "r": [
+   [
+    1880,
+    "basel:1880-einwohner-192-E022",
+    "Ramseier-Jost Peter, Tagl., 117 Bläsiringweg."
+   ]
+  ]
+ },
+ {
+  "p": "27-0124l-7-0",
+  "e": "eeb99cc6868",
+  "g": "möglich",
+  "why": [
+   "Familiennamen beider Eheleute (Ramseier–Jost)",
+   "Vorname",
+   "Heimatort im Adressbuch nicht genannt",
+   "Eherodel nennt Basel als Wohn- oder Trauort"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "27-0124l-7",
+  "ym": 1873,
+  "h": true,
+  "r": [
+   [
+    1896,
+    "basel:1896-einwohner-296-E017",
+    "— -Jost Peter, Tagl., 30 Weberg."
+   ],
+   [
+    1897,
+    "basel:1897-einwohner-308-E068",
+    "— Jost Peter, Tagl., 30 Weberg."
+   ],
+   [
+    1898,
+    "basel:1898-einwohner-322-E006",
+    "— -Jost Peter, Tagl., 30 Weberg."
+   ],
+   [
+    1899,
+    "basel:1899-einwohner-337-E015",
+    "— -Jost Peter, Tagl., 30 Weberg."
+   ],
+   [
+    1900,
+    "basel:1900-einwohner-360-E054",
+    "— -Jost Peter, Tagl., 30 Web erg."
+   ],
+   [
+    1901,
+    "basel:1901-einwohner-362-E054",
+    "— -Jost Peter, Tagl., 30 Weberg."
+   ],
+   [
+    1902,
+    "basel:1902-einwohner-376-E028",
+    "— -Jost Peter, Tagl., 5 Weberg."
+   ],
+   [
+    1903,
+    "basel:1903-einwohner-392-E068",
+    "— -Jost Peter, Tagl., 5 Weberg."
+   ],
+   [
+    1904,
+    "basel:1904-einwohner-400-E054",
+    "— -Jost Peter, Tagl., 5 Weberg."
+   ],
+   [
+    1905,
+    "basel:1905-einwohner-412-E006",
+    "— Jost Peter, Tagl., 2 Weberg."
+   ],
+   [
+    1906,
+    "basel:1906-einwohner-419-E050",
+    "— (-Jost) Peter, Tagl., 22 Rheing."
+   ],
+   [
+    1907,
+    "basel:1907-einwohner-429-E036",
+    "Ramseier(-Jost) Peter, Tagl., 22 Rheing."
+   ],
+   [
+    1908,
+    "basel:1908-einwohner-444-E020",
+    "— (-Jost) Peter, Tagl., 22 Rheing."
+   ],
+   [
+    1909,
+    "basel:1909-einwohner-465-E006",
+    "— (-Jost) Peter, Tagl., 22 Rheing."
+   ],
+   [
+    1910,
+    "basel:1910-einwohner-327-E055",
+    "— (-Jost) Peter, Tagl., 22 Rheing."
+   ],
+   [
+    1911,
+    "basel:1911-einwohner-335-E106",
+    "— (-Jost) Peter, Tagl., 22 Rheing."
+   ],
+   [
+    1912,
+    "basel:1912-einwohner-345-E099",
+    "— (-Jost) Peter, Tagl., 22 Rheing."
+   ],
+   [
+    1913,
+    "basel:1913-einwohner-357-E039",
+    "— (-Jost) Peter, Tagl., 22 Rheing."
+   ],
+   [
+    1914,
+    "basel:1914-einwohner-364-E086",
+    "— (-Jost) Peter, Tagl., 22 Rheing."
+   ]
+  ]
+ },
+ {
+  "p": "27-0146r-5-1",
+  "e": "ead0b109cb3",
+  "g": "möglich",
+  "why": [
+   "Familiennamen beider Eheleute (Lohner–Hegnauer)",
+   "Vorname",
+   "Heimatort im Adressbuch nicht genannt"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "27-0146r-5",
+  "ym": 1857,
+  "h": false,
+  "r": [
+   [
+    1870,
+    "basel:1870-einwohner-114-E036",
+    "Lohner-Hegnauer, Theobald, Fabrikarbeiter, 61 Leonhardsgraben."
+   ],
+   [
+    1877,
+    "basel:1877-einwohner-131-E033",
+    "Lohner-Hegnauer Theobald, Fabrikarb., 61 Leonhardsgr."
+   ],
+   [
+    1883,
+    "basel:1883-einwohner-163-E015",
+    "Lohner-Hegnauer Theobald, Fabrikarb., 61 Leonhardsgraben."
+   ],
+   [
+    1884,
+    "basel:1884-einwohner-172-E058",
+    "Lohner-Hegnauer Theobald, Fabrikarb., 61 Leonhardsg."
+   ],
+   [
+    1885,
+    "basel:1885-einwohner-167-E014",
+    "Lohner-Hegnauer Theobald, Fabrikarb., 61 Leonhardsgr."
+   ],
+   [
+    1886,
+    "basel:1886-einwohner-176-E065",
+    "Lohner-Hegnauer Theobald, Fbkarb., 61 Leonhardsgr."
+   ],
+   [
+    1887,
+    "basel:1887-einwohner-183-E062",
+    "Lohner(-Hegnauer) Theobald, Fbkarb., 61 Leonhardsgr."
+   ],
+   [
+    1888,
+    "basel:1888-einwohner-181-E001",
+    "Lohner(-Hegnauer) Theobald, Fbkarb., 61 Leonhardsgr."
+   ],
+   [
+    1889,
+    "basel:1889-einwohner-184-E035",
+    "Lohner(-Hegnauer) Theobald, Fbkarb., 61 Leonhardsgr."
+   ],
+   [
+    1890,
+    "basel:1890-einwohner-195-E029",
+    "Lohner(-Hegnauer) Theobald, Fbkarb., 61 Leonhardsg."
+   ],
+   [
+    1891,
+    "basel:1891-einwohner-200-E043",
+    "Lohner(-Hegnauer) Theobald, Fbkarb., 61 Leonhardsgr."
+   ],
+   [
+    1892,
+    "basel:1892-einwohner-211-E061",
+    "Lohner(-Hegnauer) Theobald, Fbkarb., 61 Leonhardsgr."
+   ],
+   [
+    1893,
+    "basel:1893-einwohner-220-E060",
+    "Lohner(-Hegnauer) Theobald, Fbkarb., 61 Leonhardsg."
+   ],
+   [
+    1894,
+    "basel:1894-einwohner-227-E006",
+    "Lohner(-Hegnauer) Theobald, Fbkarb., 61 Leonhardsgr."
+   ],
+   [
+    1895,
+    "basel:1895-einwohner-231-E031",
+    "Lohner(-Hegnauer) Theobald, Fbkarb., 61 Leonhardsg."
+   ],
+   [
+    1896,
+    "basel:1896-einwohner-237-E044",
+    "Lohner(-Hegnauer) Theobald, Fbkarb., 61 Leonhardsg."
+   ],
+   [
+    1897,
+    "basel:1897-einwohner-247-E054",
+    "— (-Hegnauer) Theobald, Fbkarb., 40 Albanthal."
+   ]
+  ]
+ },
+ {
+  "p": "27-0149l-5-0",
+  "e": "e1815031b6e",
+  "g": "möglich",
+  "why": [
+   "Familiennamen beider Eheleute (Hammer–Steiner)",
+   "Vorname",
+   "Heimatort im Adressbuch nicht genannt"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "27-0149l-5",
+  "ym": 1875,
+  "h": true,
+  "r": [
+   [
+    1880,
+    "basel:1880-einwohner-100-E015",
+    "— -Steiner Joh., Steinhauerges., 22 Steinen vorst."
+   ]
+  ]
+ },
+ {
+  "p": "27-0149l-5-0",
+  "e": "e5e93190de8",
+  "g": "möglich",
+  "why": [
+   "Familiennamen beider Eheleute (Hammer–Steiner)",
+   "Vorname",
+   "Heimatort im Adressbuch nicht genannt"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "27-0149l-5",
+  "ym": 1875,
+  "h": true,
+  "r": [
+   [
+    1883,
+    "basel:1883-einwohner-108-E036",
+    "— -Steiner Joh., Steinhauerges., 36 Petersberg."
+   ]
+  ]
+ },
+ {
+  "p": "27-0149l-5-0",
+  "e": "ed5af205506",
+  "g": "möglich",
+  "why": [
+   "Familiennamen beider Eheleute (Hammer–Steiner)",
+   "Vorname",
+   "Heimatort im Adressbuch nicht genannt"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "27-0149l-5",
+  "ym": 1875,
+  "h": true,
+  "r": [
+   [
+    1884,
+    "basel:1884-einwohner-114-E053",
+    "— -Steiner Joh., Steinhauerges., 17 Sattelg."
+   ]
+  ]
+ },
+ {
+  "p": "27-0149l-5-0",
+  "e": "e784eb89557",
+  "g": "möglich",
+  "why": [
+   "Familiennamen beider Eheleute (Hammer–Steiner)",
+   "Vorname",
+   "Heimatort im Adressbuch nicht genannt"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "27-0149l-5",
+  "ym": 1875,
+  "h": true,
+  "r": [
+   [
+    1888,
+    "basel:1888-einwohner-120-E007",
+    "— (-Steiner) Joh., Steinhauerges., 3 Rümelinspl."
+   ]
+  ]
+ },
+ {
+  "p": "27-0149l-5-0",
+  "e": "ecf6457cf0d",
+  "g": "möglich",
+  "why": [
+   "Familiennamen beider Eheleute (Hammer–Steiner)",
+   "Vorname",
+   "Heimatort im Adressbuch nicht genannt"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "27-0149l-5",
+  "ym": 1875,
+  "h": true,
+  "r": [
+   [
+    1889,
+    "basel:1889-einwohner-121-E070",
+    "— (-Steiner) Joh., Steinhauerges., 6 Spiegelg."
+   ]
+  ]
+ },
+ {
+  "p": "27-0154r-6-5",
+  "e": "ede3b933f41",
+  "g": "möglich",
+  "why": [
+   "Familiennamen beider Eheleute (Christen–Lanz)",
+   "Vorname",
+   "Heimatort im Adressbuch nicht genannt"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "27-0154r-6",
+  "ym": 1857,
+  "h": false,
+  "r": [
+   [
+    1884,
+    "basel:1884-einwohner-058-E012",
+    "— -Lanz Wwe. Marie, Tagl., 16 Riehe n thorstr."
+   ],
+   [
+    1885,
+    "basel:1885-einwohner-055-E028",
+    "— -Lanz Wwe. Marie, Tagl., 16 Riehen thorstr."
+   ],
+   [
+    1886,
+    "basel:1886-einwohner-058-E007",
+    "— -Lanz Wwe. Marie, Tagl., 29 Biningerstr."
+   ]
+  ]
+ },
+ {
+  "p": "27-0159r-5-2",
+  "e": "ed3b80c94ef",
+  "g": "möglich",
+  "why": [
+   "Familiennamen beider Eheleute (Ziegler–Rentsch)",
+   "Vorname",
+   "Heimatort im Adressbuch nicht genannt"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "27-0159r-5",
+  "ym": 1875,
+  "h": true,
+  "r": [
+   [
+    1910,
+    "basel:1910-einwohner-473-E017",
+    "— -Rentsch Wwe. Marie, 16 Holderstr."
+   ],
+   [
+    1911,
+    "basel:1911-einwohner-486-E064",
+    "— Rentsch Wwe. Marie, 103 Elsässerstr."
+   ],
+   [
+    1912,
+    "basel:1912-einwohner-500-E087",
+    "— Rentsch Wwe. Marie, 103 Elsässerstr."
    ]
   ]
  },
@@ -1175,622 +1907,41 @@
   ]
  },
  {
-  "p": "r26-6-2589-1",
-  "e": "ee6a976e9dd",
+  "p": "26-0046l-7-3",
+  "e": "e466f20b73b",
   "g": "möglich",
   "why": [
-   "Familiennamen beider Eheleute (Jung–Baumgartner)",
-   "Vorname",
-   "Heimatort im Adressbuch nicht genannt"
-  ],
-  "m": "Basel",
-  "q": "ab",
-  "ev": "r26-6-2589",
-  "ym": 1853,
-  "h": true,
-  "r": [
-   [
-    1862,
-    "basel:1862-gebaeude-241-L005",
-    "Jung-Baumgartner, Jacob, Ziegler"
-   ]
-  ]
- },
- {
-  "p": "r27-100-5358-0",
-  "e": "ec29152633d",
-  "g": "möglich",
-  "why": [
-   "Familiennamen beider Eheleute (Stalder–Scheidegger)",
-   "Vorname",
-   "Heimatort im Adressbuch nicht genannt"
-  ],
-  "m": "Basel",
-  "q": "ab",
-  "ev": "r27-100-5358",
-  "ym": 1868,
-  "h": true,
-  "r": [
-   [
-    1898,
-    "basel:1898-einwohner-397-E010",
-    "— -Scheidegger Joh., Zollaufs., 21 Amerbachstr."
-   ],
-   [
-    1899,
-    "basel:1899-einwohner-416-E012",
-    "— -Scheidegger Joh., Zollaufs., 21 Amerbachstr."
-   ],
-   [
-    1900,
-    "basel:1900-einwohner-445-E044",
-    "— Scheidegger Joh., Zollaufs., 21 Amerbachstr."
-   ],
-   [
-    1901,
-    "basel:1901-einwohner-449-E050",
-    "— -Scheidegger Joh., Zollaufs., 21 Amerbachstr."
-   ],
-   [
-    1902,
-    "basel:1902-einwohner-467-E036",
-    "— -Scheidegger Joh., Zollaufs., 21 Amerbachstr."
-   ]
-  ]
- },
- {
-  "p": "r27-100-5358-0",
-  "e": "ea69fc49e87",
-  "g": "möglich",
-  "why": [
-   "Familiennamen beider Eheleute (Stalder–Scheidegger)",
-   "Vorname",
-   "Heimatort im Adressbuch nicht genannt"
-  ],
-  "m": "Basel",
-  "q": "ab",
-  "ev": "r27-100-5358",
-  "ym": 1868,
-  "h": true,
-  "r": [
-   [
-    1903,
-    "basel:1903-einwohner-487-E041",
-    "— -Scheidegger Joh., Zollaufs., 138 Feldbergstr."
-   ],
-   [
-    1904,
-    "basel:1904-einwohner-498-E006",
-    "— -Scheidegger Joh., Zollaufs., 138 Feldbergstr."
-   ]
-  ]
- },
- {
-  "p": "r27-100-5358-0",
-  "e": "e094ad8a0e4",
-  "g": "möglich",
-  "why": [
-   "Familiennamen beider Eheleute (Stalder–Scheidegger)",
-   "Vorname",
-   "Heimatort im Adressbuch nicht genannt"
-  ],
-  "m": "Basel",
-  "q": "ab",
-  "ev": "r27-100-5358",
-  "ym": 1868,
-  "h": true,
-  "r": [
-   [
-    1905,
-    "basel:1905-einwohner-511-E068",
-    "— -Scheidegger Joh., Zollaufs., 20 Erlenstr."
-   ],
-   [
-    1906,
-    "basel:1906-einwohner-521-E032",
-    "— -Scheidegger Joh., Zollaufs., 20 Erlenstr."
-   ],
-   [
-    1907,
-    "basel:1907-einwohner-534-E031",
-    "— -Scheidegger Joh., Zollaufs., 20 Erlenstr."
-   ],
-   [
-    1908,
-    "basel:1908-einwohner-550-E072",
-    "— -Scheidegger Joh., Zollaufs., 20 Erlenstr."
-   ],
-   [
-    1910,
-    "basel:1910-einwohner-401-E081",
-    "— Scheidegger Joh., Zollaufs., 20 Erlenstr."
-   ],
-   [
-    1911,
-    "basel:1911-einwohner-412-E042",
-    "— Scheidegger Joh., Zollaufs., 20 Erlenstr."
-   ],
-   [
-    1912,
-    "basel:1912-einwohner-424-E006",
-    "— Scheidegger Joh., Zollaufs., 20 Erlenstr."
-   ],
-   [
-    1913,
-    "basel:1913-einwohner-438-E003",
-    "— -Scheidegger Joh., Zollaufs., 20 Erlenstr."
-   ]
-  ]
- },
- {
-  "p": "r27-100-5358-0",
-  "e": "ee2efa6b89d",
-  "g": "möglich",
-  "why": [
-   "Familiennamen beider Eheleute (Stalder–Scheidegger)",
-   "Vorname",
-   "Heimatort im Adressbuch nicht genannt"
-  ],
-  "m": "Basel",
-  "q": "ab",
-  "ev": "r27-100-5358",
-  "ym": 1868,
-  "h": true,
-  "r": [
-   [
-    1909,
-    "basel:1909-einwohner-574-E055",
-    "— -Scheidegger Joh., Zollaufs., 20 Erlentrasse."
-   ]
-  ]
- },
- {
-  "p": "r27-135-5599-0",
-  "e": "e0c91e0b729",
-  "g": "möglich",
-  "why": [
-   "Familiennamen beider Eheleute (Zimmerli–Müller)",
-   "Vorname",
-   "Heimatort im Adressbuch nicht genannt"
-  ],
-  "m": "Basel",
-  "q": "ab",
-  "ev": "r27-135-5599",
-  "ym": 1869,
-  "h": true,
-  "r": [
-   [
-    1902,
-    "basel:1902-einwohner-557-E067",
-    "— gesch. Müller Verena Sophie Rosa, 66 Eulerstr."
-   ],
-   [
-    1902,
-    "basel:1902-einwohner-559-E067",
-    "— gesch. Müller Verena Sophie Rosa, 66 Eulerstr."
-   ],
-   [
-    1903,
-    "basel:1903-einwohner-580-E057",
-    "— gesch. Müller Verena Sophie Rosa, 66 Eulerstr."
-   ],
-   [
-    1904,
-    "basel:1904-einwohner-594-E022",
-    "— gesch. Müller Verena Sophie Rosa, 66 Eulerstr."
-   ]
-  ]
- },
- {
-  "p": "r27-135-5599-0",
-  "e": "ea5216bbe7a",
-  "g": "möglich",
-  "why": [
-   "Familiennamen beider Eheleute (Zimmerli–Müller)",
-   "Vorname",
-   "Heimatort im Adressbuch nicht genannt"
-  ],
-  "m": "Basel",
-  "q": "ab",
-  "ev": "r27-135-5599",
-  "ym": 1869,
-  "h": true,
-  "r": [
-   [
-    1910,
-    "basel:1910-einwohner-473-E067",
-    "— gesch. Müller Verena Sophie, Gouvernante, 6 Schönbeinstr."
-   ],
-   [
-    1911,
-    "basel:1911-einwohner-487-E007",
-    "— gesch. Müller Verena Sophie, Gouvernante, 6 Schönbeinstr."
-   ],
-   [
-    1912,
-    "basel:1912-einwohner-501-E033",
-    "— gesch. Müller Verena Sophie, Gouvernante, 6 Schönbeinstr."
-   ]
-  ]
- },
- {
-  "p": "r27-137-5619-0",
-  "e": "ed37c5e9adf",
-  "g": "möglich",
-  "why": [
-   "Familiennamen beider Eheleute (Dreier–Gertsch)",
-   "Vorname",
-   "Heimatort im Adressbuch nicht genannt"
-  ],
-  "m": "Basel",
-  "q": "ab",
-  "ev": "r27-137-5619",
-  "ym": 1869,
-  "h": true,
-  "r": [
-   [
-    1887,
-    "basel:1887-einwohner-068-E047",
-    "Dreier-Gertsch Sam., Käsesalzer, 25 Aeschen vorst."
-   ],
-   [
-    1888,
-    "basel:1888-einwohner-068-E005",
-    "Dreier-Gertsch Sam., Käsesalzer, 25 Aeschenvorst."
-   ],
-   [
-    1889,
-    "basel:1889-einwohner-069-E021",
-    "— -Gertsch Sam., Käsesalzer, 25 Aeschenvorst."
-   ],
-   [
-    1890,
-    "basel:1890-einwohner-072-E042",
-    "— Gertsch Sam., Käsesalzer, 25 Aeschen vorst."
-   ],
-   [
-    1891,
-    "basel:1891-einwohner-073-E065",
-    "Dreier-Gertsch Sam., Käsesalzer, 25 Aeschenvorst."
-   ]
-  ]
- },
- {
-  "p": "r27-221-6222-1",
-  "e": "ea5ac5b7f86",
-  "g": "möglich",
-  "why": [
-   "Familiennamen beider Eheleute (Walther–Jakob)",
-   "Vorname",
-   "Heimatort im Adressbuch nicht genannt"
-  ],
-  "m": "Basel",
-  "q": "ab",
-  "ev": "r27-221-6222",
-  "ym": 1872,
-  "h": true,
-  "r": [
-   [
-    1911,
-    "basel:1911-einwohner-459-E001",
-    "Walther-Jakob Jakob, Zollvisiteur, 245 Dornacherstr."
-   ],
-   [
-    1912,
-    "basel:1912-einwohner-472-E030",
-    "— -Jakob Jakob, Zollvisiteur, 245 Dornacherstr."
-   ],
-   [
-    1913,
-    "basel:1913-einwohner-487-E046",
-    "— -Jakob Jakob, Zollvisiteur, 245 Dornacherstr."
-   ],
-   [
-    1914,
-    "basel:1914-einwohner-499-E023",
-    "— -Jakob Jakob, Zollvisiteur, 245 Dornacherstr."
-   ]
-  ]
- },
- {
-  "p": "r27-226-6260-0",
-  "e": "ea0148e0ecb",
-  "g": "möglich",
-  "why": [
-   "Familiennamen beider Eheleute (Vögelin–Beer)",
-   "Vorname",
-   "Heimatort im Adressbuch nicht genannt"
-  ],
-  "m": "Basel",
-  "q": "ab",
-  "ev": "r27-226-6260",
-  "ym": 1872,
-  "h": true,
-  "r": [
-   [
-    1895,
-    "basel:1895-einwohner-387-E044",
-    "— -Beer Emil, Fahrkn., 16 Drahtzugstr."
-   ]
-  ]
- },
- {
-  "p": "r27-229-6280-1",
-  "e": "e02270e71fe",
-  "g": "möglich",
-  "why": [
-   "Familiennamen beider Eheleute (Hinnen–Müller)",
-   "Vorname",
-   "Heimatort im Adressbuch nicht genannt"
-  ],
-  "m": "Basel",
-  "q": "ab",
-  "ev": "r27-229-6280",
-  "ym": 1872,
-  "h": true,
-  "r": [
-   [
-    1884,
-    "basel:1884-einwohner-126-E005",
-    "— -Müller Ed., Schlosserges., 2 Gerbergässl."
-   ],
-   [
-    1885,
-    "basel:1885-einwohner-120-E044",
-    "Hinnen-Müller Ed., Schlosserges., 2 Gerbergässl."
-   ]
-  ]
- },
- {
-  "p": "r27-229-6280-1",
-  "e": "e33dd3e1b9a",
-  "g": "möglich",
-  "why": [
-   "Familiennamen beider Eheleute (Hinnen–Müller)",
-   "Vorname",
-   "Heimatort im Adressbuch nicht genannt"
-  ],
-  "m": "Basel",
-  "q": "ab",
-  "ev": "r27-229-6280",
-  "ym": 1872,
-  "h": true,
-  "r": [
-   [
-    1886,
-    "basel:1886-einwohner-127-E022",
-    "Hinnen-Müller Ed., Schlosserges., 3 Schwaneng."
-   ]
-  ]
- },
- {
-  "p": "r27-242-6380-1",
-  "e": "ec9c1725669",
-  "g": "möglich",
-  "why": [
-   "Familiennamen beider Eheleute (Ramseier–Jost)",
-   "Vorname",
-   "Heimatort im Adressbuch nicht genannt"
-  ],
-  "m": "Basel",
-  "q": "ab",
-  "ev": "r27-242-6380",
-  "ym": 1873,
-  "h": true,
-  "r": [
-   [
-    1880,
-    "basel:1880-einwohner-192-E022",
-    "Ramseier-Jost Peter, Tagl., 117 Bläsiringweg."
-   ]
-  ]
- },
- {
-  "p": "r27-242-6380-1",
-  "e": "eeb99cc6868",
-  "g": "möglich",
-  "why": [
-   "Familiennamen beider Eheleute (Ramseier–Jost)",
-   "Vorname",
-   "Heimatort im Adressbuch nicht genannt"
-  ],
-  "m": "Basel",
-  "q": "ab",
-  "ev": "r27-242-6380",
-  "ym": 1873,
-  "h": true,
-  "r": [
-   [
-    1896,
-    "basel:1896-einwohner-296-E017",
-    "— -Jost Peter, Tagl., 30 Weberg."
-   ],
-   [
-    1897,
-    "basel:1897-einwohner-308-E068",
-    "— Jost Peter, Tagl., 30 Weberg."
-   ],
-   [
-    1898,
-    "basel:1898-einwohner-322-E006",
-    "— -Jost Peter, Tagl., 30 Weberg."
-   ],
-   [
-    1899,
-    "basel:1899-einwohner-337-E015",
-    "— -Jost Peter, Tagl., 30 Weberg."
-   ],
-   [
-    1900,
-    "basel:1900-einwohner-360-E054",
-    "— -Jost Peter, Tagl., 30 Web erg."
-   ],
-   [
-    1901,
-    "basel:1901-einwohner-362-E054",
-    "— -Jost Peter, Tagl., 30 Weberg."
-   ],
-   [
-    1902,
-    "basel:1902-einwohner-376-E028",
-    "— -Jost Peter, Tagl., 5 Weberg."
-   ],
-   [
-    1903,
-    "basel:1903-einwohner-392-E068",
-    "— -Jost Peter, Tagl., 5 Weberg."
-   ],
-   [
-    1904,
-    "basel:1904-einwohner-400-E054",
-    "— -Jost Peter, Tagl., 5 Weberg."
-   ],
-   [
-    1905,
-    "basel:1905-einwohner-412-E006",
-    "— Jost Peter, Tagl., 2 Weberg."
-   ],
-   [
-    1906,
-    "basel:1906-einwohner-419-E050",
-    "— (-Jost) Peter, Tagl., 22 Rheing."
-   ],
-   [
-    1907,
-    "basel:1907-einwohner-429-E036",
-    "Ramseier(-Jost) Peter, Tagl., 22 Rheing."
-   ],
-   [
-    1908,
-    "basel:1908-einwohner-444-E020",
-    "— (-Jost) Peter, Tagl., 22 Rheing."
-   ],
-   [
-    1909,
-    "basel:1909-einwohner-465-E006",
-    "— (-Jost) Peter, Tagl., 22 Rheing."
-   ],
-   [
-    1910,
-    "basel:1910-einwohner-327-E055",
-    "— (-Jost) Peter, Tagl., 22 Rheing."
-   ],
-   [
-    1911,
-    "basel:1911-einwohner-335-E106",
-    "— (-Jost) Peter, Tagl., 22 Rheing."
-   ],
-   [
-    1912,
-    "basel:1912-einwohner-345-E099",
-    "— (-Jost) Peter, Tagl., 22 Rheing."
-   ],
-   [
-    1913,
-    "basel:1913-einwohner-357-E039",
-    "— (-Jost) Peter, Tagl., 22 Rheing."
-   ],
-   [
-    1914,
-    "basel:1914-einwohner-364-E086",
-    "— (-Jost) Peter, Tagl., 22 Rheing."
-   ]
-  ]
- },
- {
-  "p": "r27-292-6757-1",
-  "e": "ed5af205506",
-  "g": "möglich",
-  "why": [
-   "Familiennamen beider Eheleute (Hammer–Steiner)",
-   "Vorname",
-   "Heimatort im Adressbuch nicht genannt"
-  ],
-  "m": "Basel",
-  "q": "ab",
-  "ev": "r27-292-6757",
-  "ym": 1874,
-  "h": true,
-  "r": [
-   [
-    1885,
-    "basel:1885-einwohner-109-E008",
-    "— -Steiner J., Steinhauerges., 17 Sattelg."
-   ]
-  ]
- },
- {
-  "p": "r27-292-6757-1",
-  "e": "e5e34743183",
-  "g": "möglich",
-  "why": [
-   "Familiennamen beider Eheleute (Hammer–Steiner)",
-   "Vorname",
-   "Heimatort im Adressbuch nicht genannt"
-  ],
-  "m": "Basel",
-  "q": "ab",
-  "ev": "r27-292-6757",
-  "ym": 1874,
-  "h": true,
-  "r": [
-   [
-    1886,
-    "basel:1886-einwohner-115-E043",
-    "— -Steiner J., Steinhauerges., 13 Petersg."
-   ],
-   [
-    1887,
-    "basel:1887-einwohner-120-E005",
-    "— -Steiner J., Steinhauerges., 13 Petersg."
-   ]
-  ]
- },
- {
-  "p": "r27-313-6911-0",
-  "e": "ed3b80c94ef",
-  "g": "möglich",
-  "why": [
-   "Familiennamen beider Eheleute (Ziegler–Rentsch)",
-   "Vorname",
-   "Heimatort im Adressbuch nicht genannt"
-  ],
-  "m": "Basel",
-  "q": "ab",
-  "ev": "r27-313-6911",
-  "ym": 1875,
-  "h": true,
-  "r": [
-   [
-    1910,
-    "basel:1910-einwohner-473-E017",
-    "— -Rentsch Wwe. Marie, 16 Holderstr."
-   ],
-   [
-    1911,
-    "basel:1911-einwohner-486-E064",
-    "— Rentsch Wwe. Marie, 103 Elsässerstr."
-   ],
-   [
-    1912,
-    "basel:1912-einwohner-500-E087",
-    "— Rentsch Wwe. Marie, 103 Elsässerstr."
-   ]
-  ]
- },
- {
-  "p": "r26-126-3585-1",
-  "e": "e1594661504",
-  "g": "möglich",
-  "why": [
-   "Familiennamen beider Eheleute (Kleist–Beer)",
+   "Familiennamen beider Eheleute (Äschbacher–Ullmann)",
    "Vorname",
    "Heimatort im Adressbuch nicht genannt"
   ],
   "m": "Bern",
   "q": "ab",
-  "ev": "r26-126-3585",
-  "ym": 1858,
+  "ev": "26-0046l-7",
+  "ym": 1857,
+  "h": true,
+  "r": [
+   [
+    1900,
+    "bern:1900-einwohner-149-018",
+    "— -Ulmann, Anna, Wwe., Länggasse, Gesellschaftsstrasse 35"
+   ]
+  ]
+ },
+ {
+  "p": "26-0066l-5-2",
+  "e": "e1594661504",
+  "g": "möglich",
+  "why": [
+   "Familiennamen beider Eheleute (Kleist–Beer)",
+   "Vorname",
+   "Heimatort im Adressbuch nicht genannt",
+   "Eherodel nennt Bern als Wohn- oder Trauort"
+  ],
+  "m": "Bern",
+  "q": "ab",
+  "ev": "26-0066l-5",
+  "ym": 1859,
   "h": true,
   "r": [
    [
@@ -1806,7 +1957,7 @@
   ]
  },
  {
-  "p": "r26-168-3896-0",
+  "p": "26-0087l-1-2",
   "e": "e33a92ba479",
   "g": "möglich",
   "why": [
@@ -1816,8 +1967,8 @@
   ],
   "m": "Bern",
   "q": "ab",
-  "ev": "r26-168-3896",
-  "ym": 1861,
+  "ev": "26-0087l-1",
+  "ym": 1860,
   "h": true,
   "r": [
    [
@@ -1879,49 +2030,23 @@
     1905,
     "bern:1905-berufe-501-025",
     "Siegenthaler-Dick, Maria A., Gerechtigkeitsgasse 65"
-   ],
-   [
-    1906,
-    "bern:1906-berufe-496-080",
-    "☎ Siegenthaler-Dick, Maria A., Gerechtigkeitsgasse 65 1848"
    ]
   ]
  },
  {
-  "p": "r26-86-3261-0",
-  "e": "e466f20b73b",
-  "g": "möglich",
-  "why": [
-   "Familiennamen beider Eheleute (Äschbacher–Ullmann)",
-   "Vorname",
-   "Heimatort im Adressbuch nicht genannt"
-  ],
-  "m": "Bern",
-  "q": "ab",
-  "ev": "r26-86-3261",
-  "ym": 1856,
-  "h": true,
-  "r": [
-   [
-    1900,
-    "bern:1900-einwohner-149-018",
-    "— -Ulmann, Anna, Wwe., Länggasse, Gesellschaftsstrasse 35"
-   ]
-  ]
- },
- {
-  "p": "r27-286-6707-0",
+  "p": "27-0146l-7-3",
   "e": "e5f9ab33c1c",
   "g": "möglich",
   "why": [
    "Familiennamen beider Eheleute (Schindler–Mosimann)",
    "Vorname",
-   "Heimatort im Adressbuch nicht genannt"
+   "Heimatort im Adressbuch nicht genannt",
+   "Eherodel nennt Bern als Wohn- oder Trauort"
   ],
   "m": "Bern",
   "q": "ab",
-  "ev": "r27-286-6707",
-  "ym": 1874,
+  "ev": "27-0146l-7",
+  "ym": 1875,
   "h": true,
   "r": [
    [
@@ -1992,18 +2117,19 @@
   ]
  },
  {
-  "p": "r27-286-6707-0",
+  "p": "27-0146l-7-3",
   "e": "eddfdd9c127",
   "g": "möglich",
   "why": [
    "Familiennamen beider Eheleute (Schindler–Mosimann)",
    "Vorname",
-   "Heimatort im Adressbuch nicht genannt"
+   "Heimatort im Adressbuch nicht genannt",
+   "Eherodel nennt Bern als Wohn- oder Trauort"
   ],
   "m": "Bern",
   "q": "ab",
-  "ev": "r27-286-6707",
-  "ym": 1874,
+  "ev": "27-0146l-7",
+  "ym": 1875,
   "h": true,
   "r": [
    [
@@ -2054,18 +2180,19 @@
   ]
  },
  {
-  "p": "r27-286-6707-0",
+  "p": "27-0146l-7-3",
   "e": "e601df20fe8",
   "g": "möglich",
   "why": [
    "Familiennamen beider Eheleute (Schindler–Mosimann)",
    "Vorname",
-   "Heimatort im Adressbuch nicht genannt"
+   "Heimatort im Adressbuch nicht genannt",
+   "Eherodel nennt Bern als Wohn- oder Trauort"
   ],
   "m": "Bern",
   "q": "ab",
-  "ev": "r27-286-6707",
-  "ym": 1874,
+  "ev": "27-0146l-7",
+  "ym": 1875,
   "h": true,
   "r": [
    [
@@ -2126,148 +2253,18 @@
   ]
  },
  {
-  "p": "r27-321-6976-0",
-  "e": "e8ec30c3d4d",
-  "g": "möglich",
-  "why": [
-   "Familiennamen beider Eheleute (Blaser–Bigler)",
-   "Vorname",
-   "Heimatort im Adressbuch nicht genannt"
-  ],
-  "m": "Bern",
-  "q": "ab",
-  "ev": "r27-321-6976",
-  "ym": 1875,
-  "h": true,
-  "r": [
-   [
-    1891,
-    "bern:1891-einwohner-135-043",
-    "— -Bigler, Joh., Sattler u. Tapezierer (Sulgenbach, Könizstr. 52), Weissenbühl, Seftigenstrasse 17"
-   ],
-   [
-    1893,
-    "bern:1893-einwohner-139-070",
-    "— -Bigler, Joh., Sattler u. Tapezierer (Sulgenbach, Könizstr. 52), Weissenbühl, Seftigenstrasse 17"
-   ],
-   [
-    1894,
-    "bern:1893s-einwohner-027-001",
-    "Blaser-Bigler, Joh., Sattler u. Tapezier. (Mattenhof, Zieglerstr. 58), Weissenbühl, Seftigenstrasse 17"
-   ]
-  ]
- },
- {
-  "p": "r27-321-6976-0",
-  "e": "e1a12bdda47",
-  "g": "möglich",
-  "why": [
-   "Familiennamen beider Eheleute (Blaser–Bigler)",
-   "Vorname",
-   "Heimatort im Adressbuch nicht genannt"
-  ],
-  "m": "Bern",
-  "q": "ab",
-  "ev": "r27-321-6976",
-  "ym": 1875,
-  "h": true,
-  "r": [
-   [
-    1895,
-    "bern:1895-einwohner-149-030",
-    "— -Bigler, Joh., Sattler u. Tapezierer, Mattenhof (Zieglerstr. 58), Belpstrasse 40"
-   ],
-   [
-    1896,
-    "bern:1896s-einwohner-027-061",
-    "— -Bigler, Joh., Sattler u. Tapezierer, Mattenhof (Zieglerstr. 58), Belpstrasse 40"
-   ]
-  ]
- },
- {
-  "p": "r27-321-6976-0",
-  "e": "ee722e48b5b",
-  "g": "möglich",
-  "why": [
-   "Familiennamen beider Eheleute (Blaser–Bigler)",
-   "Vorname",
-   "Heimatort im Adressbuch nicht genannt"
-  ],
-  "m": "Bern",
-  "q": "ab",
-  "ev": "r27-321-6976",
-  "ym": 1875,
-  "h": true,
-  "r": [
-   [
-    1897,
-    "bern:1897-einwohner-151-070",
-    "— -Bigler, Joh., Sattler u. Tapezierer, (Mattenhofstrasse 32), Belpstr. 40"
-   ],
-   [
-    1899,
-    "bern:1899-einwohner-163-042",
-    "— -Bigler, Joh., Sattler u. Tapezierer, (Mattenhofstrasse 32), Belpstr. 40"
-   ],
-   [
-    1900,
-    "bern:1900-einwohner-163-065",
-    "— -Bigler, Joh., Sattler u. Tapezierer, (Mattenhofstrasse 32), Belpstr. 40"
-   ],
-   [
-    1901,
-    "bern:1901-einwohner-175-060",
-    "— -Bigler, Joh., Sattler u. Tapezierer, (Mattenhofstrasse 9), Belpstr. 40"
-   ],
-   [
-    1902,
-    "bern:1902-einwohner-171-045",
-    "-Bigler, Joh., Sattler u. Tapezierer (Mattenhofstrasse 9), Belpstrasse 40"
-   ],
-   [
-    1903,
-    "bern:1903-einwohner-165-021",
-    "— Bigler, Joh., Sattler u. Tapezierer (Mattenhofstrasse 9), Belpstrasse 40"
-   ],
-   [
-    1904,
-    "bern:1904-einwohner-166-006",
-    "— -Bigler, Joh., Sattler u. Tapezierer (Mattenhofstrasse 9), Belpstrasse 40"
-   ],
-   [
-    1905,
-    "bern:1905-einwohner-170-020",
-    "— -Bigler, Joh., Sattler u. Tapezierer (Mattenhofstrasse 9), Belpstrasse 40"
-   ],
-   [
-    1906,
-    "bern:1906-einwohner-171-052",
-    "— -Bigler, Joh., Sattler u. Tapezierer (Mattenhofstrasse 9), Belpstrasse 40"
-   ],
-   [
-    1907,
-    "bern:1907-einwohner-178-022",
-    "— -Bigler, Joh., Sattler u. Tapezierer (Mattenhofstrasse 9), Belpstrasse 40"
-   ],
-   [
-    1908,
-    "bern:1908-einwohner-185-052",
-    "- Bigler, Joh., Sattler u. Tapezierer (Mattenhofstrasse 9), Belpstrasse 40"
-   ]
-  ]
- },
- {
-  "p": "r27-322-6980-0",
+  "p": "27-0164l-5-3",
   "e": "ebfbd0a0a4c",
   "g": "möglich",
   "why": [
    "Familiennamen beider Eheleute (Dähler–Schneider)",
    "Vorname",
-   "Heimatort im Adressbuch nicht genannt"
+   "Heimatort im Adressbuch nicht genannt",
+   "Eherodel nennt Bern als Wohn- oder Trauort"
   ],
   "m": "Bern",
   "q": "ab",
-  "ev": "r27-322-6980",
+  "ev": "27-0164l-5",
   "ym": 1875,
   "h": true,
   "r": [
@@ -2302,46 +2299,24 @@
   ]
  },
  {
-  "p": "r27-171-5859-0",
-  "e": "e696a4d9dad",
+  "p": "27-0078r-6-4",
+  "e": "e5a7b400cef",
   "g": "möglich",
   "why": [
-   "Familiennamen beider Eheleute (Laval–Ramseier)",
+   "Familiennamen beider Eheleute (Beer–Hirt)",
    "Vorname",
    "Heimatort im Adressbuch nicht genannt"
   ],
   "m": "Lausanne",
   "q": "ab",
-  "ev": "r27-171-5859",
+  "ev": "27-0078r-6",
   "ym": 1870,
   "h": true,
   "r": [
    [
-    1907,
-    "lausanne:1907-einwohner-174-029",
-    "Laval-Ramseyer Adèle, direct. de pensionnat, m. a. T 2218."
-   ]
-  ]
- },
- {
-  "p": "r27-306-6857-0",
-  "e": "e92d8f74311",
-  "g": "möglich",
-  "why": [
-   "Familiennamen beider Eheleute (Gerber–Nyfenegger)",
-   "Vorname",
-   "Heimatort im Adressbuch nicht genannt"
-  ],
-  "m": "Oberehrendingen",
-  "q": "ab",
-  "ev": "r27-306-6857",
-  "ym": 1874,
-  "h": true,
-  "r": [
-   [
-    1910,
-    "baden:1910-einwohner-089-010",
-    "Gerber-Niffenegger, Fritz, Handlung"
+    1896,
+    "lausanne:1896-einwohner-025-097",
+    "Beer-Hirt, Elisabeth, ménag., Pré, 31."
    ]
   ]
  },
@@ -2417,6 +2392,77 @@
     1914,
     "ptt:P-260-1_2a_1914:13345",
     "Wüthrich Joh. Landwirt, Unter Brandösch"
+   ]
+  ]
+ },
+ {
+  "p": "26-0104r-1-4",
+  "e": "e012b77277c",
+  "g": "möglich",
+  "why": [
+   "Familiennamen beider Eheleute (Imhof–Beer)",
+   "Vorname",
+   "Heimatort im Adressbuch nicht genannt"
+  ],
+  "m": "Zürich",
+  "q": "ab",
+  "ev": "26-0104r-1",
+  "ym": 1844,
+  "h": false,
+  "r": [
+   [
+    1879,
+    "zuerich:1879-einwohner-114-036",
+    "— -Bär, Anna Georgine, Part., Freie Str. 16 Ho."
+   ]
+  ]
+ },
+ {
+  "p": "27-0060r-2-1",
+  "e": "ece247a4bbe",
+  "g": "möglich",
+  "why": [
+   "Familiennamen beider Eheleute (Steinmann–Wälti)",
+   "Vorname",
+   "Heimatort im Adressbuch nicht genannt"
+  ],
+  "m": "Zürich",
+  "q": "ab",
+  "ev": "27-0060r-2",
+  "ym": 1851,
+  "h": false,
+  "r": [
+   [
+    1893,
+    "zuerich:1893-einwohner-361-018",
+    "— -Welti, Joh. Jak., Handelsgärtner, Kalkbreitestr. 69 Wd."
+   ]
+  ]
+ },
+ {
+  "p": "27-0104r-1-3",
+  "e": "ec9be691e01",
+  "g": "möglich",
+  "why": [
+   "Familiennamen beider Eheleute (Egger–Neuenschwander)",
+   "Vorname",
+   "Heimatort im Adressbuch nicht genannt"
+  ],
+  "m": "Zürich",
+  "q": "ab",
+  "ev": "27-0104r-1",
+  "ym": 1872,
+  "h": true,
+  "r": [
+   [
+    1910,
+    "zuerich:1910-einwohner-138-057",
+    "— -Neuenschwander, Maria, Part., III Ottostr. 17."
+   ],
+   [
+    1911,
+    "zuerich:1911-einwohner-142-067",
+    "— -Neuenschwander, Maria, Part., III Motorenstr. 25."
    ]
   ]
  }

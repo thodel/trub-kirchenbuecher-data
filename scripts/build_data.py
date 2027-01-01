@@ -14,6 +14,9 @@ H=json.load((ROOT/'readings/halves.json').open())
 SKIP={'K_Trub_11_p0008_l','K_Trub_11_p0008_r'}            # same opening filmed twice; p0009 is kept
 W=lambda p,*k:next((p[x] for x in k if p.get(x)),'')
 def clean(s): return re.sub(r'\s+',' ',s or '').strip(' ,;')
+def bookpage(k):
+    """page number in the book from the image; in K Trub 26 a blank opening at image 136/137 is not counted"""
+    return index19.bookpage(k)-(2 if k[7:9]=='26' and int(k[11:15])>=137 else 0)
 # ---------- entries ----------
 raw=load('eintraege_opus.jsonl'); E=[]; pageyear={}
 for k in sorted(raw):
@@ -34,8 +37,13 @@ for k in sorted(raw):
             if kn&{'Blumer','Blumier'}:                                             # checked against the images: Blunier, as in the index
                 for p in e['personen']:
                     if p.get('nachname') in('Blumer','Blumier'): p['nachname']='Blunier'
+        ehe=k[7:9] in('26','27') and e['typ']=='ehe'; vk=e.get('verk') if date(e.get('verk') or '') else ''
+        if ehe:
+            a,b=date(vk),date(iso); g=[date(p.get(q) or '') for p in e.get('personen') or [] if p.get('rolle') in('braeutigam','braut') for q in('get','geb')]
+            if b and yq=='pruefen' and y<int(seite['jahr']): yq='nachtrag'                # contracted abroad years before, entered later
+            elif yq not in('pruefen','nachtrag') and (a and b and not 0<=(b-a).days<=400 or b and any(x and not 15<=(b-x).days/365.25<=90 for x in g)): yq='datum'
         ps=[p for p in e.get('personen') or [] if p.get('vorname') or p.get('nachname')]
-        E.append({'id':f"{k[7:9]}-{k[11:15]}{k[-1]}-{i}",'k':k,'t':TYP[e['typ']],'vol':int(k[7:9]),'nr':str(e.get('nr') or ''),'d':clean(e.get('datum')),'iso':iso if y and iso[:4]!='0000' else (f'{y}{iso[4:]}' if y else ''),'y':y,'yq':yq,'x':e.get('text',''),'a':e.get('alter'),'box':e.get('box'),'u':e.get('unsicher') or [],'ps':ps,'s':str(index19.bookpage(k)) if k[7:9]=='19' else clean(str(seite.get('seitenzahl') or '')),'ort':clean(e.get('ort')),'cop':e['cop'] if date(e.get('cop') or '') else '','bem':clean(e.get('bemerkung')),'str':bool(e.get('gestrichen'))})
+        E.append({'id':f"{k[7:9]}-{k[11:15]}{k[-1]}-{i}",'k':k,'t':TYP[e['typ']],'vol':int(k[7:9]),'nr':str(e.get('nr') or ''),'d':clean(e.get('datum')),'iso':iso if y and iso[:4]!='0000' else (f'{y}{iso[4:]}' if y else ''),'y':y,'yq':yq,'x':e.get('text',''),'a':e.get('alter'),'box':e.get('box'),'u':e.get('unsicher') or [],'ps':ps,'s':str(bookpage(k)) if k[7:9] in('19','26','27') else clean(str(seite.get('seitenzahl') or '')),'ort':clean(e.get('trauort') if ehe else e.get('ort')),'verk':vk,'nv':bool(e.get('nur_verkuendet')) or ehe and not e.get('trauort'),'cop':e['cop'] if date(e.get('cop') or '') else '','bem':clean(e.get('bemerkung')),'str':bool(e.get('gestrichen'))})
         n+=1
 # ---------- mentions ----------
 M=[]
@@ -43,6 +51,8 @@ def mention(e,p,i):
     r=p.get('rolle','andere'); m={'e':e['id'],'r':r,'v':clean(p.get('vorname')),'n':clean(W(p,'ledigname','nachname')),'m':clean(p.get('nachname')) if p.get('ledigname') and p.get('ledigname')!=p.get('nachname') else '','o':clean(p.get('von')),'w':clean(p.get('wohnort')),'st':clean(p.get('stand')),'vw':clean(p.get('verwandt')),'g':p.get('geb') if date(p.get('geb') or '') else '','y':e['y'],'t':e['t'],'i':i}
     if re.fullmatch(r'(u\.? ?zu )?(all)?hier(iger)?|von hier',m['o'],re.I): m['o']='Trub'      # the text keeps «v. hier»
     if e['vol']==19 and not m['o'] and r in('vater','kind','grossvater_v') and m['n']: m['o']='Trub'      # p. II: only citizens of Trub are entered, hence not repeated
+    if r in('braeutigam','braut'):
+        m['gt']=p.get('get') if date(p.get('get') or '') else ''; m['g']=m['g'] or m['gt']; m['gp']=clean(p.get('taufort'))
     if r=='kind' and date(p.get('gest') or ''): m['gst']=p['gest']
     m['id']=f"{e['id']}-{i}"; M.append(m); return m
 BY={}
@@ -62,7 +72,7 @@ for e in E:
     if e['t']=='e':
         s=spouses(e['x']); g=[role(e,'braeutigam'),role(e,'braut')]
         if len(s)==2 and all(g):
-            for (pl,iso),m in zip(s,g): m['g']=m['g'] or iso; m['gp']=pl
+            for (pl,iso),m in zip(s,g): m['g']=m['g'] or iso; m['gp']=m.get('gp') or pl
     if e['t']=='d':
         q=yearsback(date(e['iso']),e['a']); m=role(e,'verstorben')
         if q and m: m['gb']=q.isoformat()
@@ -141,14 +151,24 @@ for e in Dd:
         union(role(t,'kind'),v,why); tf,tm=fam(t)
         if agree(f,tf): union(tf,f,'Eltern desselben Kindes')
         if agree(mu,tm): union(tm,mu,'Eltern desselben Kindes')
+# K Trub 19 names the parents' wedding day: a second scribe, a second reading
+EP=collections.defaultdict(list)
+for e in Eh:
+    g,b=role(e,'braeutigam'),role(e,'braut')
+    if e['vol'] in(26,27) and g and b and date(e['iso']): EP[sur(g['n']),sur(b['n'])].append((g,b,e))
+for t in T:
+    f,mu=fam(t)
+    if t['vol']!=19 or not f or not mu or not t['cop']>='1853-01-20': continue
+    L=[(abs((date(t['cop'])-date(e['iso'])).days),e['id']) for g,b,e in EP.get((sur(f['n']),sur(mu['n'])),()) if fsim(f['v'],g['v']) and fsim(mu['v'],b['v'])]
+    checks['trautag'].append([t['id'],*(min(L)[::-1] if L else ('',None))])
 # marriage -> baptism
 for e in Eh:
     for r in('braeutigam','braut'):
         p=role(e,r); g=p and date(p['g'])
         if not g: continue
-        hit=[t for t in births.get(g,()) if nm(role(t,'kind'),p)]
+        hit=list({t['id']:t for x in(g,date(p.get('gt') or '')) if x for t in births.get(x,()) if nm(role(t,'kind'),p)}.values())
         here=bool(re.search(r'\b(hier|allhier|trub)\b',base(p.get('gp',''))))
-        if inwin(g) and here and e['vol']==26: checks['ehe'].append([e['id'],r,hit[0]['id'] if hit else ''])
+        if inwin(g) and here and e['vol'] in(26,27): checks['ehe'].append([e['id'],r,hit[0]['id'] if hit else ''])
         if len(hit)==1:
             t=hit[0]; union(role(t,'kind'),p,'Taufdatum im Eherodel stimmt mit dem Taufrodel überein, Name gleich')
             f=role(e,'vater_'+r); mu=role(e,'mutter_'+r); tf,tm=fam(t)
@@ -204,12 +224,36 @@ for e in Eh:
         if union(g,f,why): union(b,mu,why)
 for g,f,b,mu,why in LATE:
     if union(g,f,why): union(b,mu,why)
+# couples whose two family names are a rare combination: at most one such couple in the index 1835-1875. Where the fathers are named
+# on both sides they agree in 98.6 % (scripts/measure_rare.py), most of the rest being spellings
+C,cst=couples(); NP=collections.defaultdict(set)
+for c in C:
+    a,b=c['a'],c['b']; k=(c['vol'],c['s'],*sorted((fore(a[0]),fore(b[0]))))
+    NP[sur(a[1]),sur(b[1])].add(k); NP[sur(b[1]),sur(a[1])].add(k)
+CP=collections.defaultdict(list)
+for e in E:
+    for a,b in(('vater','mutter'),) if e['t'] in 'td' else (('braeutigam','braut'),('vater_braeutigam','mutter_braeutigam'),('vater_braut','mutter_braut')) if e['vol'] in(26,27) else ():
+        x,y=role(e,a),role(e,b)
+        if x and y and e['y']>=1835 and all((x['v'],x['n'],y['v'],y['n'])) and '?' not in x['v']+x['n']+y['v']+y['n']: CP[sur(x['n']),sur(y['n']),fore(x['v']),fore(y['v'])].append((e,x,y,a))
+why='Gleiches Paar: alle vier Namen gleich, das Paar der Familiennamen steht im Eheregister 1835–1875 höchstens einmal, kein Widerspruch'
+for (n1,n2,*_),L in CP.items():
+    if len(NP[n1,n2])>1 or n1==n2: continue
+    for i,(e,x,y,a) in enumerate(L):
+        for (e2,x2,y2,a2) in L[i+1:]:
+            if a==a2=='braeutigam' or abs(e['y']-e2['y'])>(25 if 'vater_' not in a+a2 else 40): continue
+            if 'braeutigam' in(a,a2) and a!=a2:                    # the wedding comes before the children, and long before theirs
+                w,o,q=(e,e2,a2) if a=='braeutigam' else (e2,e,a)
+                if o['y']<w['y']-(0 if q=='vater' else -16): continue
+            p,q=bday(e),bday(e2)
+            if p and q and e['t']==e2['t']=='t' and 3<abs((p-q).days)<250: continue
+            if clash(find(x['id']),find(x2['id'])) or clash(find(y['id']),find(y2['id'])): continue
+            if union(x,x2,why): union(y,y2,why)
 # ---------- index couples ----------
-C,cst=couples(); bypage=collections.defaultdict(list)
+bypage=collections.defaultdict(list)
 for e in Eh:
     if e['vol'] in(25,26,27):
-        p=int(e['k'][11:15]); s=2*p-6 if e['k'][-1]=='l' else 2*p-5
-        if e['vol']==25 and p==167: continue
+        s=bookpage(e['k'])
+        if e['vol']==25 and int(e['k'][11:15])==167: continue
         e['bs']=s; bypage[e['vol'],s].append(e)
 yp=collections.defaultdict(dict)
 for (v,s),L in bypage.items():
@@ -222,18 +266,32 @@ def approx(v,s):
     for (a,ya),(b,yb) in zip(P,P[1:]):
         if a<=s<=b: return round(ya+(yb-ya)*(s-a)/(b-a))
     return P[-1][1]
-extra=[]; rc=collections.Counter()
+extra=[]; rc=collections.Counter(); ALIAS={}              # index couples whose entry is read: old addresses keep working
+def ab(q,v):
+    """forename of the index, often shortened there («Soph. Olymp.»), against the one of the entry"""
+    if fsim(q,v): return True
+    V=base(v).split()+fore(v).split(); Q=[x for x in re.split(r'[\s]+',q or '') if x]
+    return bool(Q and V) and any(x.endswith('.') for x in Q) and all(any(w.startswith(base(x)) if x.endswith('.') else fsim(x,w) for w in V) for x in Q if base(x))
+def sn(a,b): a,b=sur(a),sur(b); return bool(a and b) and (ssim(a,b) or min(len(a),len(b))>4 and lev(a,b)<=2)
+def score(c,e):
+    """(names that agree, of four; both family names agree; index order of the two)"""
+    g,b=role(e,'braeutigam'),role(e,'braut'); o=(0,False,g,b)
+    if not g or not b: return o
+    for x,y in((g,b),(b,g)):
+        S=[sn(m['n'],q[1]) or bool(m['m'] and sn(m['m'],q[1])) for m,q in((x,c['a']),(y,c['b']))]; o=max(o,(sum(S)+ab(c['a'][0],x['v'])+ab(c['b'][0],y['v']),all(S),x,y),key=lambda z:z[:2])
+    return o
+byvol=collections.defaultdict(list)
+for (v,_),L in bypage.items(): byvol[v]+=L
 for n,c in enumerate(C):
     c['id']=f"r{c['vol']}-{c['s']}-{n}"; hit=None
     for e in bypage.get((c['vol'],c['s']),()):
-        g,b=role(e,'braeutigam'),role(e,'braut')
-        if not g or not b: continue
-        for x,y in((g,b),(b,g)):
-            A=lambda m,q:(ssim(m['n'],q[1]) or bool(m['m'] and ssim(m['m'],q[1])))+fsim(m['v'],q[0])
-            sc=A(x,c['a'])+A(y,c['b'])
-            if sc>=3 and (not hit or sc>hit[0]): hit=(sc,e,x,y)
+        sc,both,x,y=score(c,e)
+        if (sc>=3 or both) and (not hit or sc>hit[0]): hit=(sc,e,x,y)
+    if not hit:                                              # page number misread: all four names and one digit off, a single candidate
+        L=[(e,z) for e in byvol[c['vol']] if lev(str(e['bs']),str(c['s']))<=1 for z in [score(c,e)] if z[0]==4]
+        if len(L)==1: e,(sc,_,x,y)=L[0]; hit=(sc,e,x,y); rc['andere_seite']+=1
     if (c['vol'],c['s']) in bypage: rc['reg']+=1; rc['treffer']+=bool(hit); rc['vier']+=bool(hit) and hit[0]==4
-    if hit: hit[1].setdefault('reg',[]).append(c['L']); c['e']=hit[1]['id']; c['m']=(hit[2]['id'],hit[3]['id']); continue
+    if hit: ALIAS[c['id']]=[hit[1]['id'],hit[2]['id'],hit[3]['id']]; hit[1].setdefault('reg',[]).append(c['L']); c['e']=hit[1]['id']; c['m']=(hit[2]['id'],hit[3]['id']); continue
     if (c['vol'],c['s']) in bypage: checks['regfehl'].append([c['id'],c['vol'],c['s'],*c['a'],*c['b'],len(c['L'])])
     y=approx(c['vol'],c['s'])
     # an unread marriage entry, known from the index
@@ -343,15 +401,15 @@ ent={}
 def pg(k):
     key=k[:14]+k[14:15]; b=H[k[:15]]; pages[k]=[b['w'],b['h'],*b[k[-1]]]; return k
 for e in E:
-    ent[e['id']]=[e['t'],e['vol'],pg(e['k']),e['s'],e['nr'],e['iso'],e['y'],e['yq'],e['d'],e['x'],e['a'],e['box'],e['u'],[[pid[m['id']],m['r']] for m in e['ms']],e.get('taufe',''),[[pg(k),i] for L in e.get('reg',[]) for k,i in L],[e['ort'],e['cop'],e['bem'],int(e['str']),e.get('ix')]]
+    ent[e['id']]=[e['t'],e['vol'],pg(e['k']),e['s'],e['nr'],e['iso'],e['y'],e['yq'],e['d'],e['x'],e['a'],e['box'],e['u'],[[pid[m['id']],m['r']] for m in e['ms']],e.get('taufe',''),[[pg(k),i] for L in e.get('reg',[]) for k,i in L],[e['ort'],e['cop'],e['bem'],int(e['str']),e.get('ix'),e['verk'],int(e['nv'])]]
 for x in extra: ent[x['id']]=['r',x['vol'],pg(x['L'][0][0]),str(x['bs']),'','',x['y'],'reg','','',None,None,[],[[pid[m['id']],m['r']] for m in x['ms']],'',[[pg(k),i] for k,i in x['L']],['','','',0]]
 index.sort(key=lambda r:(not base(r[2]),base(r[2]),base(r[1]),r[8]))
-out('persons.json',index); out('person.json',persons); out('entries.json',ent); out('pages.json',pages); out('places.json',places)
+out('alias.json',{k:[e,pid[a],pid[b]] for k,(e,a,b) in ALIAS.items()}); out('persons.json',index); out('person.json',persons); out('entries.json',ent); out('pages.json',pages); out('places.json',places)
 rl=load('register.jsonl'); need={(k,i) for x in ent.values() for k,i in x[15]}
 out('register.json',{f'{k}|{i}':[rl[k][i].get(z,'') for z in('n','v','pv','pn','s','z')] for k,i in need})
 multi=sum(len({m['e'] for m in p['ms']})>1 for p in P.values())
 stat={'eintraege':collections.Counter(e['t'] for e in E),'personen':len(P),'nur_register':sum(r[12]=='r' for r in index),'mehrfach':multi,'paare_register':len(C),'halbseiten':len(raw)-len(SKIP),'registerseiten':len(rl),'baende':{v:[*VOL[v],sum(e['vol']==v for e in E)] for v in VOL},'jahre':collections.Counter(str(e['y']//10*10) for e in E if e['y']),'gruende':collections.Counter(w.split(':')[0].split(';')[0][:60] for *_,w in WHY)}
-q={'register':{str(v):{a:cst[v,a] for a in('doppelt','vier','gleich','einfach','gleichname')} for v in(25,26,27)},'register_eintrag':rc,'tod':checks['tod'],'ehe':checks['ehe'],'copl':checks['copl'],'regfehl':checks['regfehl'],'register19':{k:v for k,v in I19.items() if k[0]!='_'}}
+q={'register':{str(v):{a:cst[v,a] for a in('doppelt','vier','gleich','einfach','gleichname')} for v in(25,26,27)},'register_eintrag':rc,'tod':checks['tod'],'ehe':checks['ehe'],'copl':checks['copl'],'trautag':checks['trautag'],'regfehl':checks['regfehl'],'register19':{k:v for k,v in I19.items() if k[0]!='_'}}
 json.dump({k:v for k,v in I19.items() if k[0]=='_'},(ROOT/'readings/.index19.json').open('w'),ensure_ascii=False)
 json.dump({'stat':stat,'q':q},(ROOT/'readings/.check.json').open('w'),ensure_ascii=False)
 print(json.dumps(stat,ensure_ascii=False)); print({k:(v if len(v)<12 else len(v)) for k,v in q.items()}); print('mögliche Trauungen',pl)

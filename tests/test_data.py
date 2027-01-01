@@ -26,13 +26,21 @@ class Data(unittest.TestCase):
             self.assertLessEqual(sum(r=='vater' for r,*_ in x['rel']),1,i); self.assertLessEqual(sum(r=='mutter' for r,*_ in x['rel']),1,i)
             p=self.P[i]
             if p[5] and p[7]: self.assertLessEqual(p[5][:4],p[7][:4],i)
-            if p[8] and p[9]: self.assertLess(p[9]-p[8],60,i)
+            ys=[self.E[v[0]][6] for v in x['ev'] if v[1] in('kind','vater','mutter','braeutigam','braut','verstorben') and self.E[v[0]][6]]      # fathers of spouses are named long after their death
+            if ys: self.assertLess(max(ys)-min(ys),60,i)
+            if p[8] and p[9]: self.assertLess(p[9]-p[8],90,i)
     def test_merges_carry_a_reason(self):
         for i,x in self.X.items():
             if len({v[0] for v in x['ev']})>1: self.assertTrue(x.get('why'),i)
     def test_no_transkribus_accounts(self):
         for f in [*(R/'site/data').glob('*.json'),*(R/'readings').glob('*')]:
             if f.is_file(): self.assertNotIn('@',f.read_text(),f.name)
+    def test_old_index_addresses_lead_on(self):
+        A=D('alias'); self.assertGreater(len(A),4000)
+        for k,(e,a,b) in A.items(): self.assertNotIn(k,self.E); self.assertIn(e,self.E); self.assertIn(a,self.P); self.assertIn(b,self.P)
+    def test_marriages_agree_with_the_other_books(self):
+        q=json.loads((R/'site/data/quality.json').read_text())['q']; t=[x for x in q['trautag'] if x[1]]
+        self.assertGreater(sum(x[2]==0 for x in t)/len(t),.9); self.assertGreater(q['register_eintrag']['ehen_im_reg']/q['register_eintrag']['ehen'],.98)
     def test_names(self):
         self.assertTrue(fsim('Christen','Christian') and ssim('Wüthrich','Wütrich') and ssim('Wasmer','Waßmer'))
         self.assertFalse(fsim('Hans','Peter') or ssim('Beer','Burri'))
