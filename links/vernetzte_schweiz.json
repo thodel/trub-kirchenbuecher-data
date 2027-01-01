@@ -10,8 +10,9 @@
   ],
   "m": "Aarau",
   "q": "ab",
-  "ev": "25-0041l-2",
+  "ev": "19-0034l-1",
   "ym": 1839,
+  "h": true,
   "r": [
    [
     1877,
@@ -31,8 +32,9 @@
   ],
   "m": "Aarau",
   "q": "ab",
-  "ev": "25-0041l-2",
+  "ev": "19-0034l-1",
   "ym": 1839,
+  "h": true,
   "r": [
    [
     1879,
@@ -52,8 +54,9 @@
   ],
   "m": "Aarau",
   "q": "ab",
-  "ev": "25-0041l-2",
+  "ev": "19-0034l-1",
   "ym": 1839,
+  "h": true,
   "r": [
    [
     1881,
@@ -74,8 +77,9 @@
   ],
   "m": "Aarau",
   "q": "ab",
-  "ev": "25-0041l-2",
+  "ev": "19-0034l-1",
   "ym": 1839,
+  "h": true,
   "r": [
    [
     1884,
@@ -85,19 +89,94 @@
   ]
  },
  {
-  "p": "26-0029r-2-0",
-  "e": "ec7cbe39848",
+  "p": "19-0035r-5-1",
+  "e": "ede2d8fe50c",
   "g": "sicher",
   "why": [
-   "Familiennamen beider Eheleute (Zurflüe–Burkhalter)",
+   "Familiennamen beider Eheleute (Beer–Matthys)",
+   "Vorname",
+   "Heimatort im Adressbuch «Trueb, Bern»",
+   "Taufrodel nennt Basel als Wohn- oder Taufort"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "19-0035r-5",
+  "ym": 1855,
+  "h": false,
+  "r": [
+   [
+    1870,
+    "basel:1870-einwohner-018-E012",
+    "615 Beer-Mathys, Heinrich, Taglöhner, v. Trueb, Bern, 5 in der Breite."
+   ]
+  ]
+ },
+ {
+  "p": "19-0080r-5-1",
+  "e": "e59ea28e14a",
+  "g": "sicher",
+  "why": [
+   "Familiennamen beider Eheleute (Fankhauser–Buser)",
+   "Vorname",
+   "Heimatort im Adressbuch «Trueb, Bern»",
+   "Taufrodel nennt Basel als Wohn- oder Taufort"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "19-0080r-5",
+  "ym": 1857,
+  "h": false,
+  "r": [
+   [
+    1862,
+    "basel:1862-einwohner-341-L111",
+    "Fankhauser-Buser, Daniel, Posamenter. Geltertwraße 46."
+   ],
+   [
+    1865,
+    "basel:1865-einwohner-095-E030",
+    "74 Fankhauser-Buser, Daniel, Wirth, v. Trueb, Bern. 7 Heumattstraße."
+   ]
+  ]
+ },
+ {
+  "p": "19-0207l-6-1",
+  "e": "e870b370ad6",
+  "g": "sicher",
+  "why": [
+   "Familiennamen beider Eheleute (Brechbühl–Eggenberger)",
    "Vorname",
    "Heimatort im Adressbuch «Trueb, Bern»",
    "Eherodel nennt Basel als Wohn- oder Trauort"
   ],
   "m": "Basel",
   "q": "ab",
-  "ev": "26-0029r-2",
+  "ev": "19-0207l-6",
+  "ym": 1863,
+  "h": true,
+  "r": [
+   [
+    1865,
+    "basel:1865-einwohner-050-E007",
+    "378 Brechbühl=Eggenberger, Samuel, Knecht, v. Trueb, Bern. 36 Hardtstraße."
+   ]
+  ]
+ },
+ {
+  "p": "26-0029r-2-0",
+  "e": "ec7cbe39848",
+  "g": "sicher",
+  "why": [
+   "Familiennamen beider Eheleute (Zurflüh–Burkhalter)",
+   "Vorname",
+   "Heimatort im Adressbuch «Trueb, Bern»",
+   "Eherodel nennt Basel als Wohn- oder Trauort"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "19-0061l-1",
   "ym": 1855,
+  "h": true,
   "r": [
    [
     1865,
@@ -116,15 +195,16 @@
   "e": "e745d72de62",
   "g": "sicher",
   "why": [
-   "Familiennamen beider Eheleute (Zurflüe–Burkhalter)",
+   "Familiennamen beider Eheleute (Zurflüh–Burkhalter)",
    "Vorname",
    "Heimatort im Adressbuch «Trub, Bern»",
    "Eherodel nennt Basel als Wohn- oder Trauort"
   ],
   "m": "Basel",
   "q": "ab",
-  "ev": "26-0029r-2",
+  "ev": "19-0061l-1",
   "ym": 1855,
+  "h": true,
   "r": [
    [
     1870,
@@ -147,6 +227,7 @@
   "q": "ab",
   "ev": "26-0042l-2",
   "ym": 1857,
+  "h": true,
   "r": [
    [
     1865,
@@ -157,28 +238,6 @@
     1870,
     "basel:1870-einwohner-209-E031",
     "119 Wüthrich-Dettwyler, Wwe. Louise, Lehenbeständerin, v. Trueb, Bern, 1 Breitestr."
-   ]
-  ]
- },
- {
-  "p": "26-0116r-5-0",
-  "e": "e870b370ad6",
-  "g": "sicher",
-  "why": [
-   "Familiennamen beider Eheleute (Brechbühl–Eggenberger)",
-   "Vorname",
-   "Heimatort im Adressbuch «Trueb, Bern»",
-   "Eherodel nennt Basel als Wohn- oder Trauort"
-  ],
-  "m": "Basel",
-  "q": "ab",
-  "ev": "26-0116r-5",
-  "ym": 1863,
-  "r": [
-   [
-    1865,
-    "basel:1865-einwohner-050-E007",
-    "378 Brechbühl=Eggenberger, Samuel, Knecht, v. Trueb, Bern. 36 Hardtstraße."
    ]
   ]
  },
@@ -194,8 +253,9 @@
   ],
   "m": "Basel",
   "q": "ab",
-  "ev": "26-0118r-2",
+  "ev": "19-0232r-6",
   "ym": 1863,
+  "h": true,
   "r": [
    [
     1865,
@@ -228,6 +288,7 @@
   "q": "ab",
   "ev": "27-0051l-4",
   "ym": 1868,
+  "h": true,
   "r": [
    [
     1870,
@@ -300,6 +361,7 @@
   "q": "ab",
   "ev": "27-0064l-1",
   "ym": 1869,
+  "h": true,
   "r": [
    [
     1870,
@@ -319,8 +381,9 @@
   ],
   "m": "Aarau",
   "q": "ab",
-  "ev": "26-0028r-7",
+  "ev": "19-0057l-7",
   "ym": 1855,
+  "h": true,
   "r": [
    [
     1896,
@@ -357,11 +420,56 @@
   "q": "ab",
   "ev": "26-0115r-2",
   "ym": 1863,
+  "h": true,
   "r": [
    [
     1913,
     "aarau:1913-einwohner-144-L039",
     "— -Neuenschwander, Magdalena, Witwe, Privatin, Trubschachen (Bern). Milchgasse 154."
+   ]
+  ]
+ },
+ {
+  "p": "19-0132r-2-2",
+  "e": "e810c545a18",
+  "g": "wahrscheinlich",
+  "why": [
+   "Familiennamen beider Eheleute (Zürcher–Schaub)",
+   "Vorname",
+   "Heimatort im Adressbuch «Lauperswylviertel, Bern»"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "19-0132r-2",
+  "ym": 1860,
+  "h": false,
+  "r": [
+   [
+    1865,
+    "basel:1865-einwohner-413-E011",
+    "6388 — =Schaub, Maria, Näherin, v. Lauperswylviertel, Bern. 14 Untere Rebgasse."
+   ]
+  ]
+ },
+ {
+  "p": "19-0134r-3-1",
+  "e": "ede2d8fe50c",
+  "g": "wahrscheinlich",
+  "why": [
+   "Familiennamen beider Eheleute (Beer–Mathys)",
+   "Vorname",
+   "Heimatort im Adressbuch «Trueb, Bern»"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "19-0134r-3",
+  "ym": 1860,
+  "h": false,
+  "r": [
+   [
+    1870,
+    "basel:1870-einwohner-018-E012",
+    "615 Beer-Mathys, Heinrich, Taglöhner, v. Trueb, Bern, 5 in der Breite."
    ]
   ]
  },
@@ -378,6 +486,7 @@
   "q": "ab",
   "ev": "26-0100l-4",
   "ym": 1862,
+  "h": true,
   "r": [
    [
     1870,
@@ -399,6 +508,7 @@
   "q": "ab",
   "ev": "30-0131l-10",
   "ym": 1862,
+  "h": false,
   "r": [
    [
     1870,
@@ -420,6 +530,7 @@
   "q": "ab",
   "ev": "r25-286-2147",
   "ym": 1850,
+  "h": true,
   "r": [
    [
     1870,
@@ -441,6 +552,7 @@
   "q": "ab",
   "ev": "r26-134-3648",
   "ym": 1859,
+  "h": true,
   "r": [
    [
     1865,
@@ -462,6 +574,7 @@
   "q": "ab",
   "ev": "r27-70-5145",
   "ym": 1868,
+  "h": true,
   "r": [
    [
     1913,
@@ -488,6 +601,7 @@
   "q": "ab",
   "ev": "11-0030r-1",
   "ym": 1840,
+  "h": false,
   "r": [
    [
     1883,
@@ -509,6 +623,7 @@
   "q": "ab",
   "ev": "11-0030r-1",
   "ym": 1840,
+  "h": false,
   "r": [
    [
     1884,
@@ -529,8 +644,9 @@
   ],
   "m": "Basel",
   "q": "ab",
-  "ev": "26-0118r-2",
+  "ev": "19-0232r-6",
   "ym": 1863,
+  "h": true,
   "r": [
    [
     1877,
@@ -568,6 +684,7 @@
   "q": "ab",
   "ev": "26-0118r-2",
   "ym": 1863,
+  "h": true,
   "r": [
    [
     1868,
@@ -590,6 +707,7 @@
   "q": "ab",
   "ev": "27-0051l-4",
   "ym": 1868,
+  "h": true,
   "r": [
    [
     1885,
@@ -612,6 +730,7 @@
   "q": "ab",
   "ev": "27-0051l-4",
   "ym": 1868,
+  "h": true,
   "r": [
    [
     1892,
@@ -649,6 +768,7 @@
   "q": "ab",
   "ev": "27-0051l-4",
   "ym": 1868,
+  "h": true,
   "r": [
    [
     1896,
@@ -686,6 +806,7 @@
   "q": "ab",
   "ev": "27-0051l-4",
   "ym": 1868,
+  "h": true,
   "r": [
    [
     1900,
@@ -737,6 +858,7 @@
   "q": "ab",
   "ev": "r25-115-1045",
   "ym": 1842,
+  "h": true,
   "r": [
    [
     1862,
@@ -763,6 +885,7 @@
   "q": "ab",
   "ev": "r25-139-1272",
   "ym": 1843,
+  "h": true,
   "r": [
    [
     1865,
@@ -784,6 +907,7 @@
   "q": "ab",
   "ev": "r25-139-1272",
   "ym": 1843,
+  "h": true,
   "r": [
    [
     1868,
@@ -805,6 +929,7 @@
   "q": "ab",
   "ev": "r25-139-1272",
   "ym": 1843,
+  "h": true,
   "r": [
    [
     1877,
@@ -826,6 +951,7 @@
   "q": "ab",
   "ev": "r25-139-1272",
   "ym": 1843,
+  "h": true,
   "r": [
    [
     1880,
@@ -857,6 +983,7 @@
   "q": "ab",
   "ev": "r25-139-1272",
   "ym": 1843,
+  "h": true,
   "r": [
    [
     1885,
@@ -893,6 +1020,7 @@
   "q": "ab",
   "ev": "r25-235-1833",
   "ym": 1848,
+  "h": true,
   "r": [
    [
     1862,
@@ -934,6 +1062,7 @@
   "q": "ab",
   "ev": "r25-235-1833",
   "ym": 1848,
+  "h": true,
   "r": [
    [
     1877,
@@ -955,6 +1084,7 @@
   "q": "ab",
   "ev": "r25-235-1833",
   "ym": 1848,
+  "h": true,
   "r": [
    [
     1880,
@@ -976,6 +1106,7 @@
   "q": "ab",
   "ev": "r25-235-1833",
   "ym": 1848,
+  "h": true,
   "r": [
    [
     1884,
@@ -1002,6 +1133,7 @@
   "q": "ab",
   "ev": "r25-249-1908",
   "ym": 1848,
+  "h": true,
   "r": [
    [
     1877,
@@ -1023,6 +1155,7 @@
   "q": "ab",
   "ev": "r25-303-2269",
   "ym": 1851,
+  "h": true,
   "r": [
    [
     1862,
@@ -1042,27 +1175,6 @@
   ]
  },
  {
-  "p": "r26-128-3605-1",
-  "e": "ee009f04d4d",
-  "g": "möglich",
-  "why": [
-   "Familiennamen beider Eheleute (Beer–Hofmann)",
-   "Vorname",
-   "Heimatort im Adressbuch nicht genannt"
-  ],
-  "m": "Basel",
-  "q": "ab",
-  "ev": "r26-128-3605",
-  "ym": 1859,
-  "r": [
-   [
-    1884,
-    "basel:1884-einwohner-020-E024",
-    "— -Hofmann Wwe. Anna Maria, Part., 69 Mönchensteinerstr."
-   ]
-  ]
- },
- {
   "p": "r26-6-2589-1",
   "e": "ee6a976e9dd",
   "g": "möglich",
@@ -1075,6 +1187,7 @@
   "q": "ab",
   "ev": "r26-6-2589",
   "ym": 1853,
+  "h": true,
   "r": [
    [
     1862,
@@ -1096,6 +1209,7 @@
   "q": "ab",
   "ev": "r27-100-5358",
   "ym": 1868,
+  "h": true,
   "r": [
    [
     1898,
@@ -1137,6 +1251,7 @@
   "q": "ab",
   "ev": "r27-100-5358",
   "ym": 1868,
+  "h": true,
   "r": [
    [
     1903,
@@ -1163,6 +1278,7 @@
   "q": "ab",
   "ev": "r27-100-5358",
   "ym": 1868,
+  "h": true,
   "r": [
    [
     1905,
@@ -1219,6 +1335,7 @@
   "q": "ab",
   "ev": "r27-100-5358",
   "ym": 1868,
+  "h": true,
   "r": [
    [
     1909,
@@ -1240,6 +1357,7 @@
   "q": "ab",
   "ev": "r27-135-5599",
   "ym": 1869,
+  "h": true,
   "r": [
    [
     1902,
@@ -1276,6 +1394,7 @@
   "q": "ab",
   "ev": "r27-135-5599",
   "ym": 1869,
+  "h": true,
   "r": [
    [
     1910,
@@ -1307,6 +1426,7 @@
   "q": "ab",
   "ev": "r27-137-5619",
   "ym": 1869,
+  "h": true,
   "r": [
    [
     1887,
@@ -1348,6 +1468,7 @@
   "q": "ab",
   "ev": "r27-221-6222",
   "ym": 1872,
+  "h": true,
   "r": [
    [
     1911,
@@ -1384,6 +1505,7 @@
   "q": "ab",
   "ev": "r27-226-6260",
   "ym": 1872,
+  "h": true,
   "r": [
    [
     1895,
@@ -1405,6 +1527,7 @@
   "q": "ab",
   "ev": "r27-229-6280",
   "ym": 1872,
+  "h": true,
   "r": [
    [
     1884,
@@ -1431,6 +1554,7 @@
   "q": "ab",
   "ev": "r27-229-6280",
   "ym": 1872,
+  "h": true,
   "r": [
    [
     1886,
@@ -1452,6 +1576,7 @@
   "q": "ab",
   "ev": "r27-242-6380",
   "ym": 1873,
+  "h": true,
   "r": [
    [
     1880,
@@ -1473,6 +1598,7 @@
   "q": "ab",
   "ev": "r27-242-6380",
   "ym": 1873,
+  "h": true,
   "r": [
    [
     1896,
@@ -1584,6 +1710,7 @@
   "q": "ab",
   "ev": "r27-292-6757",
   "ym": 1874,
+  "h": true,
   "r": [
    [
     1885,
@@ -1605,6 +1732,7 @@
   "q": "ab",
   "ev": "r27-292-6757",
   "ym": 1874,
+  "h": true,
   "r": [
    [
     1886,
@@ -1631,6 +1759,7 @@
   "q": "ab",
   "ev": "r27-313-6911",
   "ym": 1875,
+  "h": true,
   "r": [
    [
     1910,
@@ -1662,6 +1791,7 @@
   "q": "ab",
   "ev": "r26-126-3585",
   "ym": 1858,
+  "h": true,
   "r": [
    [
     1888,
@@ -1688,6 +1818,7 @@
   "q": "ab",
   "ev": "r26-168-3896",
   "ym": 1861,
+  "h": true,
   "r": [
    [
     1888,
@@ -1769,6 +1900,7 @@
   "q": "ab",
   "ev": "r26-86-3261",
   "ym": 1856,
+  "h": true,
   "r": [
    [
     1900,
@@ -1790,6 +1922,7 @@
   "q": "ab",
   "ev": "r27-286-6707",
   "ym": 1874,
+  "h": true,
   "r": [
    [
     1902,
@@ -1871,6 +2004,7 @@
   "q": "ab",
   "ev": "r27-286-6707",
   "ym": 1874,
+  "h": true,
   "r": [
    [
     1904,
@@ -1932,6 +2066,7 @@
   "q": "ab",
   "ev": "r27-286-6707",
   "ym": 1874,
+  "h": true,
   "r": [
    [
     1906,
@@ -2003,6 +2138,7 @@
   "q": "ab",
   "ev": "r27-321-6976",
   "ym": 1875,
+  "h": true,
   "r": [
    [
     1891,
@@ -2034,6 +2170,7 @@
   "q": "ab",
   "ev": "r27-321-6976",
   "ym": 1875,
+  "h": true,
   "r": [
    [
     1895,
@@ -2060,6 +2197,7 @@
   "q": "ab",
   "ev": "r27-321-6976",
   "ym": 1875,
+  "h": true,
   "r": [
    [
     1897,
@@ -2131,6 +2269,7 @@
   "q": "ab",
   "ev": "r27-322-6980",
   "ym": 1875,
+  "h": true,
   "r": [
    [
     1914,
@@ -2153,6 +2292,7 @@
   "q": "ab",
   "ev": "26-0116r-1",
   "ym": 1863,
+  "h": true,
   "r": [
    [
     1907,
@@ -2174,6 +2314,7 @@
   "q": "ab",
   "ev": "r27-171-5859",
   "ym": 1870,
+  "h": true,
   "r": [
    [
     1907,
@@ -2195,6 +2336,7 @@
   "q": "ab",
   "ev": "r27-306-6857",
   "ym": 1874,
+  "h": true,
   "r": [
    [
     1910,
@@ -2214,6 +2356,7 @@
   "q": "ptt",
   "ev": "11-0215r-1",
   "ym": 1861,
+  "h": false,
   "r": [
    [
     1908,
@@ -2263,6 +2406,7 @@
   "q": "ptt",
   "ev": "11-0216l-3",
   "ym": 1861,
+  "h": false,
   "r": [
    [
     1913,

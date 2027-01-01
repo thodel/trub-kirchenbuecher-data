@@ -4,8 +4,9 @@ from common import ROOT,load,date
 from names import fore,sur,fsim,ssim,base,lev
 from spouse import spouses
 from registers import couples
+import index19
 VOL={1:('Taufrodel','1588–1618'),2:('Taufrodel','1619–1639'),3:('Taufrodel','17. Jh.'),4:('Taufrodel','17. Jh.'),5:('Taufrodel','18. Jh.'),7:('Taufrodel','18. Jh.'),8:('Taufrodel','18. Jh.'),9:('Taufrodel','ab 1809'),10:('Taufrodel','1819–1835'),11:('Taufrodel','1836–1873'),12:('Taufrodel','1873–1875'),
- 13:('Taufrodel der Auswärtigen','18. Jh.'),14:('Taufrodel der Auswärtigen','bis 1823'),15:('Taufrodel der Auswärtigen','19. Jh.'),16:('Taufrodel der Auswärtigen','ab 1824'),18:('Taufrodel der Auswärtigen','ab 1840'),19:('Taufrodel der Auswärtigen','ab 1851'),20:('Taufrodel der Auswärtigen','ab 1865'),
+ 13:('Taufrodel der Auswärtigen','18. Jh.'),14:('Taufrodel der Auswärtigen','bis 1823'),15:('Taufrodel der Auswärtigen','19. Jh.'),16:('Taufrodel der Auswärtigen','ab 1824'),18:('Taufrodel der Auswärtigen','ab 1840'),19:('Taufrodel der Auswärtigen','1853–1865'),20:('Taufrodel der Auswärtigen','ab 1865'),
  21:('Eherodel','17. Jh.'),22:('Eherodel','18. Jh.'),23:('Eherodel','bis 1820'),24:('Eherodel','ab 1820'),25:('Eherodel','1835–1852'),26:('Eherodel','1853–1864'),27:('Eherodel','1865–1875'),
  28:('Totenrodel','18. Jh.'),29:('Totenrodel','bis 1835'),30:('Totenrodel','bis 1863'),31:('Totenrodel','1864–1875'),32:('Täuferbuch','ab 1811')}
 TYP={'taufe':'t','ehe':'e','tod':'d','familie':'f'}
@@ -25,14 +26,24 @@ for k in sorted(raw):
         yq=''
         if not y and seite.get('jahr'): y=int(seite['jahr']); yq='seite'
         if y and seite.get('jahr') and abs(y-int(seite['jahr']))>2 and k[7:9] not in('13','14','15','16','32'): yq='pruefen'
+        if k[7:9]=='19':
+            if yq=='pruefen' and date(e.get('gemeldet') or ''): yq=''                 # reported years after the baptism
+            z=next((p for p in e.get('personen') or [] if p.get('rolle')=='kind'),{}); tf,gb,gs,ge,co=[date(v or '') for v in(iso,z.get('geb'),z.get('gest'),e.get('gemeldet'),e.get('cop'))]
+            if any(a and b and a>b for a,b in((gb,tf),(gb,gs),(tf,ge),(gb,ge),(co,ge))): yq='datum'
+            kn={p.get('nachname') for p in e.get('personen') or [] if p.get('rolle')=='kind'}
+            if kn&{'Blumer','Blumier'}:                                             # checked against the images: Blunier, as in the index
+                for p in e['personen']:
+                    if p.get('nachname') in('Blumer','Blumier'): p['nachname']='Blunier'
         ps=[p for p in e.get('personen') or [] if p.get('vorname') or p.get('nachname')]
-        E.append({'id':f"{k[7:9]}-{k[11:15]}{k[-1]}-{i}",'k':k,'t':TYP[e['typ']],'vol':int(k[7:9]),'nr':str(e.get('nr') or ''),'d':clean(e.get('datum')),'iso':iso if y and iso[:4]!='0000' else (f'{y}{iso[4:]}' if y else ''),'y':y,'yq':yq,'x':e.get('text',''),'a':e.get('alter'),'box':e.get('box'),'u':e.get('unsicher') or [],'ps':ps,'s':clean(str(seite.get('seitenzahl') or ''))})
+        E.append({'id':f"{k[7:9]}-{k[11:15]}{k[-1]}-{i}",'k':k,'t':TYP[e['typ']],'vol':int(k[7:9]),'nr':str(e.get('nr') or ''),'d':clean(e.get('datum')),'iso':iso if y and iso[:4]!='0000' else (f'{y}{iso[4:]}' if y else ''),'y':y,'yq':yq,'x':e.get('text',''),'a':e.get('alter'),'box':e.get('box'),'u':e.get('unsicher') or [],'ps':ps,'s':str(index19.bookpage(k)) if k[7:9]=='19' else clean(str(seite.get('seitenzahl') or '')),'ort':clean(e.get('ort')),'cop':e['cop'] if date(e.get('cop') or '') else '','bem':clean(e.get('bemerkung')),'str':bool(e.get('gestrichen'))})
         n+=1
 # ---------- mentions ----------
 M=[]
 def mention(e,p,i):
     r=p.get('rolle','andere'); m={'e':e['id'],'r':r,'v':clean(p.get('vorname')),'n':clean(W(p,'ledigname','nachname')),'m':clean(p.get('nachname')) if p.get('ledigname') and p.get('ledigname')!=p.get('nachname') else '','o':clean(p.get('von')),'w':clean(p.get('wohnort')),'st':clean(p.get('stand')),'vw':clean(p.get('verwandt')),'g':p.get('geb') if date(p.get('geb') or '') else '','y':e['y'],'t':e['t'],'i':i}
     if re.fullmatch(r'(u\.? ?zu )?(all)?hier(iger)?|von hier',m['o'],re.I): m['o']='Trub'      # the text keeps «v. hier»
+    if e['vol']==19 and not m['o'] and r in('vater','kind','grossvater_v') and m['n']: m['o']='Trub'      # p. II: only citizens of Trub are entered, hence not repeated
+    if r=='kind' and date(p.get('gest') or ''): m['gst']=p['gest']
     m['id']=f"{e['id']}-{i}"; M.append(m); return m
 BY={}
 for e in E:
@@ -60,10 +71,31 @@ U={m['id']:m['id'] for m in M}; WHY=[]
 def find(a):
     while U[a]!=a: U[a]=U[U[a]]; a=U[a]
     return a
+PA={'vater':[('kind','vater'),('verstorben','vater'),('vater','grossvater_v'),('mutter','grossvater_m'),('braeutigam','vater_braeutigam'),('braut','vater_braut')],
+    'mutter':[('kind','mutter'),('verstorben','mutter'),('braeutigam','mutter_braeutigam'),('braut','mutter_braut')]}
+KNOWN=collections.defaultdict(dict)                        # root -> its father and mother, as far as an entry names them
+for e in E:
+    for q,L in PA.items():
+        for c,p in L:
+            z=role(e,p)
+            if z:                                         # also without a forename («des alt Statthalters Sohn»)
+                for m in e['ms']:
+                    if m['r']==c: KNOWN[m['id']][q]=z
+def clash(x,y):
+    """two roots contradict: a named father or mother differs, here or further up"""
+    if x==y: return False
+    kx,ky=KNOWN.get(x,{}),KNOWN.get(y,{})
+    return any((agree if q=='vater' else magree)(kx[q],ky[q]) is False or clash(find(kx[q]['id']),find(ky[q]['id'])) for q in kx if q in ky)
 def union(a,b,why):
-    if not a or not b: return
+    """joins two mentions unless what is known of their parents contradicts; parents that agree are joined along"""
+    if not a or not b: return False
     x,y=find(a['id']),find(b['id'])
-    if x!=y: U[y]=x; WHY.append((a['id'],b['id'],why))
+    if x==y: return True
+    kx,ky=KNOWN[x],KNOWN[y]; both=[q for q in('vater','mutter') if q in kx and q in ky]
+    if clash(x,y): return False
+    U[y]=x; WHY.append((a['id'],b['id'],why)); pairs=[(kx[q],ky[q]) for q in both]; KNOWN[x]={**ky,**kx}
+    for p,q in pairs: union(p,q,'Eltern derselben Person')
+    return True
 def nm(a,b): return bool(a and b) and fsim(a['v'],b['v']) and ssim(a['n'],b['n'])
 def agree(a,b):
     """None unknown, True same, False different forename (of a father, usually)."""
@@ -74,6 +106,9 @@ def magree(a,b):
     return False if r and a['n'] and b['n'] and not ssim(a['n'],b['n']) else r
 PL=lambda s:{base(x) for x in re.split(r'[,;/]| zu | im | in | bei | auf ',' '+(s or '')+' ') if len(base(x))>3 and base(x) not in('trub','kirchgemeinde','vorder','hinter')}
 def place(a,b): return bool(PL(a['w'])&PL(b['w']))
+def parish(e): return re.sub(r'(.)\1',r'\1',base(re.split(r'[,(]| K[at]n?t?\.? | C[at]?n?t?\.? | im | i\. | in | zu | St\.? |-',re.sub(r'^(zu|in|im) ','',e.get('ort') or ''))[0]).replace('th','t').replace('y','i').replace('ck','k')).replace(' ','')
+def bday(e):
+    k=role(e,'kind') or role(e,'verstorben'); return k and date(k['g'] or k.get('gb') or '') or (date(e['iso']) if e['t']=='t' else None)
 checks=collections.defaultdict(list)
 T=[e for e in E if e['t']=='t']; Dd=[e for e in E if e['t']=='d']; Eh=[e for e in E if e['t']=='e']
 births=collections.defaultdict(list)
@@ -83,6 +118,7 @@ for e in T:
     e['b']={x for x in(date(k['g']),date(e['iso'])) if x}
     for x in e['b']: births[x].append(e)
 def fam(e): return role(e,'vater'),role(e,'mutter')
+I19=index19.check([e for e in E if e['vol']==19],lambda e:[m for m in e['ms'] if m['r']=='kind'],lambda e:role(e,'vater'))
 WIN=[(D.date(1838,5,1),D.date(1840,7,31)),(D.date(1859,11,15),D.date(1862,9,1))]
 inwin=lambda d:any(a<=d<=b for a,b in WIN)
 # death -> baptism
@@ -125,29 +161,49 @@ for e in T+[x for x in Dd if role(x,'vater') and role(x,'mutter')]:
     if f and mu and f['v'] and mu['v'] and f['n'] and mu['n'] and e['y']: PR.append((e,f,mu,role(e,'grossvater_v'),role(e,'grossvater_m')))
 ix=collections.defaultdict(list)
 for x in PR: ix[sur(x[1]['n']),sur(x[2]['n'])].append(x)
-fams=0
+fams=0; WEAK=[]
 for L in ix.values():
     for i,(e,f,mu,gv,gm) in enumerate(L):
         for (e2,f2,mu2,gv2,gm2) in L[i+1:]:
             if abs(e['y']-e2['y'])>24 or fore(f['v'])!=fore(f2['v']) or fore(mu['v'])!=fore(mu2['v']): continue
-            a=[agree(gv,gv2),agree(gm,gm2)]; pl=place(f,f2)
+            a=[agree(gv,gv2),agree(gm,gm2)]; pl=place(f,f2); ort=bool(parish(e)) and parish(e)==parish(e2); cop=bool(e['cop']) and e['cop']==e2['cop']
             if False in a: continue
-            if a.count(True)==2 or (a.count(True)==1 and pl) or (pl and e['t']!=e2['t']):
-                why='Gleiches Elternpaar: beide Namen'+(', beide Grossväter' if a.count(True)==2 else ', ein Grossvater' if a.count(True) else '')+(', gleicher Hof' if pl else '')
-                union(f,f2,why); union(mu,mu2,why)
+            if e['cop'] and e2['cop'] and abs((date(e['cop'])-date(e2['cop'])).days)>400: continue      # two different weddings
+            x,y=bday(e),bday(e2)
+            if x and y and e['t']==e2['t']=='t' and 3<abs((x-y).days)<250: continue                      # no mother has two children so close
+            # K Trub 19 only: where both grandfathers are named, the second agrees in 97 % once the first does, and the father's
+            # father agrees in 98 % of the couples with the same names and place of baptism (scripts/measure19.py)
+            if e['vol']==e2['vol']==19 and not cop and (a.count(True)==1 and not(pl or ort) or not a.count(True) and ort): WEAK.append((e,e2,f,f2,mu,mu2,'Gleiches Elternpaar (Taufen der Auswärtigen): beide Namen, '+('ein Grossvater' if a.count(True) else 'gleicher Taufort')+', kein Widerspruch'))
+            if a.count(True)==2 or (a.count(True)==1 and (pl or ort)) or (pl and e['t']!=e2['t']) or cop:
+                why='Gleiches Elternpaar: beide Namen'+(', beide Grossväter' if a.count(True)==2 else ', ein Grossvater' if a.count(True) else '')+(', gleicher Hof' if pl else ', gleicher Taufort' if ort else '')+(', gleicher Trautag' if cop else '')
+                if not union(f,f2,why): continue
+                union(mu,mu2,why)
+                k1,k2=role(e,'kind'),role(e2,'kind')
+                if k1 and k2 and k1['g'] and k1['g']==k2['g'] and fore(k1['v'])==fore(k2['v']): union(k1,k2,'Dieselbe Taufe ist zweimal eingetragen: Name, Geburtstag und Eltern gleich')
                 if a[0]: union(gv,gv2,why)
                 if a[1]: union(gm,gm2,why)
                 fams+=1
+for e,e2,f,f2,mu,mu2,why in WEAK:
+    if union(f,f2,why): union(mu,mu2,why); fams+=1
 # groom+bride = parents of a later baptism
+LATE=[]
 for e in Eh:
     g,b=role(e,'braeutigam'),role(e,'braut')
     if not g or not b: continue
     for (t,f,mu,gv,gm) in ix.get((sur(g['n']),sur(b['n'])),()):
-        if t['y']<e['y'] or t['y']-e['y']>25 or fore(f['v'])!=fore(g['v']) or fore(mu['v'])!=fore(b['v']): continue
+        if t['y']<e['y'] or t['y']-e['y']>25 or not fsim(f['v'],g['v']) or not fsim(mu['v'],b['v']): continue
+        full=fore(f['v'])==fore(g['v']) and fore(mu['v'])==fore(b['v'])      # weddings give all forenames, baptisms often one
         a=[agree(role(e,'vater_braeutigam'),gv),agree(role(e,'vater_braut'),gm)]
-        if False in a or a.count(True)<1: continue
+        if False in a: continue
+        if not full and t['vol']!=19: continue
+        if a.count(True)<1 or not full:                                # no father named: the wedding entry has to know the town, or the baptism the wedding day
+            o=re.split(r'[ ,(.]',re.sub(r'^(zu|in|im) ','',t['ort']))[0]; day=t['cop'] and t['cop']==e['iso']
+            if t['vol']!=19 or t['y']-e['y']>20 or not(day or len(o)>3 and re.search(rf'\b{re.escape(o)}\b',e['x'])): continue
+            LATE.append((g,f,b,mu,'Trauung und spätere Taufe nennen dasselbe Paar '+('und denselben Trautag' if day else 'und denselben Ort')+', kein Widerspruch')); continue
         why='Trauung und spätere Taufe nennen dasselbe Paar'+(' mit denselben Vätern' if a.count(True)==2 else ' mit demselben Vater')
-        union(g,f,why); union(b,mu,why)
+        if union(g,f,why): union(b,mu,why)
+for g,f,b,mu,why in LATE:
+    if union(g,f,why): union(b,mu,why)
 # ---------- index couples ----------
 C,cst=couples(); bypage=collections.defaultdict(list)
 for e in Eh:
@@ -231,10 +287,13 @@ index=[];persons={}
 for i,p in P.items():
     ms=p['ms']; R=[m['r'] for m in ms]; b,bq=born(p); ys=[m['y'] for m in ms if m['y']]
     sex='w' if any(r in('mutter','patin','braut','mutter_braut','mutter_braeutigam') for r in R) else 'm' if any(r in('vater','pate','braeutigam','pfarrer') or r.startswith(('grossvater','vater_')) for r in R) else ('w' if fore(p['v']).split() and fore(p['v']).split()[0] in FEM else 'm' if p['v'] else '')
-    dth=next((BY[m['e']]['iso'] for m in ms if m['r']=='verstorben' and BY[m['e']]['iso']),'')
+    dth=next((BY[m['e']]['iso'] for m in ms if m['r']=='verstorben' and BY[m['e']]['iso']),'') or next((m['gst'] for m in ms if m.get('gst')),'')
     org=collections.Counter(m['o'] for m in ms if m['o']); wo=[]
     for m in ms:
         if m['w'] and m['w'] not in wo: wo.append(m['w'])
+    for m in ms:
+        q=BY[m['e']]['ort'] if m['e'] in BY and m['r'] in('kind','vater','mutter') else ''
+        if q and q not in wo: wo.append(q)
     fa=next((x[1] for x in REL[i] if x[0]=='vater'),''); mar=next((m['m'] for m in ms if m['m']),'')
     ty=''.join(sorted({'r' if m['t']=='r' else {'kind':'t','braeutigam':'e','braut':'e','verstorben':'d','pate':'p','patin':'p','pfarrer':'x'}.get(m['r'],'v') for m in ms}))
     index.append([i,p['v'],p['n'],mar,sex,b,bq,dth,min(ys) if ys else 0,max(ys) if ys else 0,org.most_common(1)[0][0] if org else '',wo[:2],ty,P[fa]['v'] if fa in P else '',len({m['e'] for m in ms}),sur(p['n']),fore(p['v'])])
@@ -249,7 +308,7 @@ for x in extra:
     for f,m in((a,b),(b,a)): ci[sur(f['n']),fore(f['v']),sur(m['n']),fore(m['v'])].append(x)
 pl=0
 for (e,f,mu,gv,gm) in PR:
-    L=[x for x in ci.get((sur(f['n']),fore(f['v']),sur(mu['n']),fore(mu['v'])),()) if -1<=e['y']-x['y']<=27]
+    L=[x for x in ci.get((sur(f['n']),fore(f['v']),sur(mu['n']),fore(mu['v'])),()) if -1<=e['y']-x['y']<=27 and (not e['cop'] or abs(int(e['cop'][:4])-x['y'])<=2)]
     L={x['id']:x for x in L}.values()
     for x in L:
         for m,o in((f,0),(mu,1)):
@@ -260,7 +319,7 @@ for (e,f,mu,gv,gm) in PR:
                     if r not in c: c.append(r); pl+=1
 # parents' wedding named in the baptism (from 1838 on), 1835 or later: the couple has to stand in the index
 for (e,f,mu,gv,gm) in PR:
-    m=re.search(r'co?pu?l?i?[a-z]*\.?[^0-9]{0,40}.{0,14}?\b(18[34]\d)\b',e['x'].replace('\n',' ')[:170],re.I) if e['t']=='t' else None
+    m=re.search(r'co?pu?l?i?[a-z]*\.?[^0-9]{0,40}.{0,14}?\b(18[34]\d)\b',e['x'].replace('\n',' ')[:170],re.I) if e['t']=='t' and e['vol']!=19 else None
     if m and 1836<=int(m[1])<=e['y']:
         L=[c for c in C if abs(approx(c['vol'],c['s'])-int(m[1]))<=1 and any(ssim(a[1],f['n']) and ssim(b[1],mu['n']) and fsim(a[0],f['v']) and fsim(b[0],mu['v']) for a,b in((c['a'],c['b']),(c['b'],c['a'])))]
         checks['copl'].append([e['id'],int(m[1]),L[0]['id'] if L else '',len(L)])
@@ -269,7 +328,7 @@ PC=collections.defaultdict(lambda:[collections.Counter(),set()])
 def pkey(s):
     s=re.sub(r"^(auf'?m|auf der|auf dem|auf|in der|im|in|zu|bei|an der|am|ob|unter|zum|zur|v|von)\s+",'',s.strip(),flags=re.I); return s
 for m in M:
-    for w in (m['w'],m['o']):
+    for w in (m['w'],m['o'],BY[m['e']]['ort'] if m['r'] in('kind','vater','mutter') and m['e'] in BY else ''):
         for x in re.split(r'[,;]| bei | im | in (?=[A-ZÄÖÜ])',w or ''):
             x=pkey(x); x=re.sub(r'^(K|Kg|Kh|KG|Kt|Ct|Gh|Bez|Amt)\.? .*','',x).strip(' .')
             k=re.sub(r'(.)\1',r'\1',base(x).replace('th','t').replace('y','i').replace('ck','k')).replace(' ','')
@@ -284,14 +343,15 @@ ent={}
 def pg(k):
     key=k[:14]+k[14:15]; b=H[k[:15]]; pages[k]=[b['w'],b['h'],*b[k[-1]]]; return k
 for e in E:
-    ent[e['id']]=[e['t'],e['vol'],pg(e['k']),e['s'],e['nr'],e['iso'],e['y'],e['yq'],e['d'],e['x'],e['a'],e['box'],e['u'],[[pid[m['id']],m['r']] for m in e['ms']],e.get('taufe',''),[[pg(k),i] for L in e.get('reg',[]) for k,i in L]]
-for x in extra: ent[x['id']]=['r',x['vol'],pg(x['L'][0][0]),str(x['bs']),'','',x['y'],'reg','','',None,None,[],[[pid[m['id']],m['r']] for m in x['ms']],'',[[pg(k),i] for k,i in x['L']]]
+    ent[e['id']]=[e['t'],e['vol'],pg(e['k']),e['s'],e['nr'],e['iso'],e['y'],e['yq'],e['d'],e['x'],e['a'],e['box'],e['u'],[[pid[m['id']],m['r']] for m in e['ms']],e.get('taufe',''),[[pg(k),i] for L in e.get('reg',[]) for k,i in L],[e['ort'],e['cop'],e['bem'],int(e['str']),e.get('ix')]]
+for x in extra: ent[x['id']]=['r',x['vol'],pg(x['L'][0][0]),str(x['bs']),'','',x['y'],'reg','','',None,None,[],[[pid[m['id']],m['r']] for m in x['ms']],'',[[pg(k),i] for k,i in x['L']],['','','',0]]
 index.sort(key=lambda r:(not base(r[2]),base(r[2]),base(r[1]),r[8]))
 out('persons.json',index); out('person.json',persons); out('entries.json',ent); out('pages.json',pages); out('places.json',places)
 rl=load('register.jsonl'); need={(k,i) for x in ent.values() for k,i in x[15]}
 out('register.json',{f'{k}|{i}':[rl[k][i].get(z,'') for z in('n','v','pv','pn','s','z')] for k,i in need})
 multi=sum(len({m['e'] for m in p['ms']})>1 for p in P.values())
 stat={'eintraege':collections.Counter(e['t'] for e in E),'personen':len(P),'nur_register':sum(r[12]=='r' for r in index),'mehrfach':multi,'paare_register':len(C),'halbseiten':len(raw)-len(SKIP),'registerseiten':len(rl),'baende':{v:[*VOL[v],sum(e['vol']==v for e in E)] for v in VOL},'jahre':collections.Counter(str(e['y']//10*10) for e in E if e['y']),'gruende':collections.Counter(w.split(':')[0].split(';')[0][:60] for *_,w in WHY)}
-q={'register':{str(v):{a:cst[v,a] for a in('doppelt','vier','gleich','einfach','gleichname')} for v in(25,26,27)},'register_eintrag':rc,'tod':checks['tod'],'ehe':checks['ehe'],'copl':checks['copl'],'regfehl':checks['regfehl']}
+q={'register':{str(v):{a:cst[v,a] for a in('doppelt','vier','gleich','einfach','gleichname')} for v in(25,26,27)},'register_eintrag':rc,'tod':checks['tod'],'ehe':checks['ehe'],'copl':checks['copl'],'regfehl':checks['regfehl'],'register19':{k:v for k,v in I19.items() if k[0]!='_'}}
+json.dump({k:v for k,v in I19.items() if k[0]=='_'},(ROOT/'readings/.index19.json').open('w'),ensure_ascii=False)
 json.dump({'stat':stat,'q':q},(ROOT/'readings/.check.json').open('w'),ensure_ascii=False)
 print(json.dumps(stat,ensure_ascii=False)); print({k:(v if len(v)<12 else len(v)) for k,v in q.items()}); print('mögliche Trauungen',pl)

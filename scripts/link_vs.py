@@ -3,7 +3,7 @@
 usage: link_vs.py <checkout of vernetzte-schweiz>  ->  links/vernetzte_schweiz.json
 Grades, never a merge:
   sicher          both family names and the forename of a couple agree, the address book gives Trub as place of origin,
-                  and the marriage entry itself places the couple in that town
+                  and the marriage entry (or the baptism of a child) places the couple in that town
   wahrscheinlich  the same without the residence
   möglich         both family names and a forename agree, no origin given, the pair of names is rare on both sides,
                   at most 45 years after the wedding;
@@ -31,11 +31,11 @@ if __name__=='__main__':
     for i,p in P.items():
         for x,b,ev in p['rel']:
             if x!='partner' or (b,i) in seen: continue
-            seen.add((i,b)); y=min((E[e][6] for e in ev if E[e][6]),default=0)
+            seen.add((i,b)); ws=[int(E[e][16][1][:4]) if E[e][0]=='t' and E[e][16][1] else E[e][6] for e in ev if E[e][0] in 'er' or E[e][16][1]]; y=min(ws or [E[e][6] for e in ev if E[e][6]] or [0]); wed=bool(ws)
             if y<1800: continue
             a,c=I[i],I[b]
             if a[2] and c[2]: 
-                for h,w in((i,b),(b,i)): pairs[sur(I[h][2]),sur(I[w][2])].append((h,w,y,ev))
+                for h,w in((i,b),(b,i)): pairs[sur(I[h][2]),sur(I[w][2])].append((h,w,y,ev,wed))
     with ProcessPoolExecutor(6) as ex: A=[r for o in ex.map(book,[(c,frozenset(pairs)) for c in('zuerich','basel','bern','lausanne','aarau','baden')]) for r in o]
     vs=collections.defaultdict(set)                    # how many differently named people carry this pair of names
     for r in A:
@@ -50,7 +50,7 @@ if __name__=='__main__':
         if not al: continue
         k=(sur(r['surname']),sur(al)); H=pairs.get(k,[])
         if not H and tr: H=near(k)
-        for h,w,ym,ev in H:
+        for h,w,ym,ev,wed in H:
             if not ym<=y+1 or y-ym>60: continue
             fn=r.get('forename',''); who=None
             if fn and fsim(fn,I[h][1]): who=h
@@ -59,12 +59,12 @@ if __name__=='__main__':
                 q=base(fn.split('.')[0]); who=h if any(z.startswith(q) for z in base(I[h][1]).split()) else w if any(z.startswith(q) for z in base(I[w][1]).split()) else None
             elif not fn and tr and r.get('maiden_name'): who=w
             if not who: continue
-            txt=' '.join(E[e][9] for e in ev); city={'zuerich':'z[üu]rich'}.get(r['city'],r['city']); atcity=bool(re.search(rf'\b{city}\b|Basel' if r['city']=='basel' else rf'\b{city}\b',txt,re.I))
+            txt=' '.join(E[e][9] if E[e][0]!='t' else ' '.join([E[e][16][0]]+[v[4] for z in(h,w) for v in P[z]['ev'] if v[0]==e]) for e in ev); city={'zuerich':'z[üu]rich'}.get(r['city'],r['city']); atcity=bool(re.search(rf'\b{city}\b|Basel' if r['city']=='basel' else rf'\b{city}\b',txt,re.I))
             if tr: g='sicher' if atcity else 'wahrscheinlich'
             elif o or k[0]==k[1] or y-ym>45 or len(vs[k])>1 or len({(a,b) for a,b,*_ in pairs[k]})>1: continue
             else: g='möglich'
-            why=[f"Familiennamen beider Eheleute ({I[h][2]}–{I[w][2]})"]+(['Vorname'] if fn else [])+([f"Heimatort im Adressbuch «{o}»"] if tr else ['Heimatort im Adressbuch nicht genannt'])+([f"Eherodel nennt {r['municipality']} als Wohn- oder Trauort"] if atcity else [])
-            L.append({'p':who,'g':g,'r':r['id'],'y':y,'m':r['municipality'],'t':r['text'],'why':why,'q':'ab','ev':ev[0],'ym':ym})
+            why=[f"Familiennamen beider Eheleute ({I[h][2]}–{I[w][2]})"]+(['Vorname'] if fn else [])+([f"Heimatort im Adressbuch «{o}»"] if tr else ['Heimatort im Adressbuch nicht genannt'])+([f"{'Eherodel nennt' if any(E[e][0]=='e' for e in ev) else 'Taufrodel nennt'} {r['municipality']} als "+('Wohn- oder Trauort' if any(E[e][0]=='e' for e in ev) else 'Wohn- oder Taufort')] if atcity else [])
+            L.append({'p':who,'g':g,'r':r['id'],'y':y,'m':r['municipality'],'t':r['text'],'why':why,'q':'ab','ev':ev[0],'ym':ym,'h':wed})
     # one entity per person: best grade; phone books in Trub
     F=collections.defaultdict(list)
     FARM=lambda s:{x for x in base(s).split() if len(x)>4 and x not in('trub','langnau','landwirt','lehrer','vorder','hinter','unter','oberer','unterer','ausser','trubschachen')}
@@ -98,7 +98,7 @@ if __name__=='__main__':
     G={}
     rank={'sicher':0,'wahrscheinlich':1,'möglich':2}
     for x in L:
-        x['e']=ent.get(x['r'],''); k=(x['p'],x['e'] or x['r']); c=G.setdefault(k,{'p':x['p'],'e':x['e'],'g':x['g'],'why':x['why'],'m':x['m'],'q':x['q'],'ev':x['ev'],'ym':x['ym'],'r':[]})
+        x['e']=ent.get(x['r'],''); k=(x['p'],x['e'] or x['r']); c=G.setdefault(k,{'p':x['p'],'e':x['e'],'g':x['g'],'why':x['why'],'m':x['m'],'q':x['q'],'ev':x['ev'],'ym':x['ym'],'h':x.get('h',False),'r':[]})
         if rank[x['g']]<rank[c['g']]: c['g'],c['why']=x['g'],x['why']
         c['r'].append([x['y'],x['r'],x['t']])
     out=sorted(G.values(),key=lambda x:(rank[x['g']],x['m'],x['p']))

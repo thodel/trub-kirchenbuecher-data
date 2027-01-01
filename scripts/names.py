@@ -11,7 +11,7 @@ def fore(s):
     return ' '.join(p)
 def sur(s):
     s=base(s).split(' ')[-1] if base(s) else ''
-    for a,b in(('th','t'),('dt','t'),('ck','k'),('tz','z'),('y','i'),('ie','i'),('ph','f'),('v','f'),('ae','e'),('ai','ei'),('c','k'),('kh','ch')): s=s.replace(a,b)
+    for a,b in(('th','t'),('dt','t'),('ck','k'),('tz','z'),('y','i'),('ie','i'),('ph','f'),('v','f'),('ae','e'),('ai','ei'),('c','k'),('kh','ch'),('flueh','flue'),('fluee','flue')): s=s.replace(a,b)
     return re.sub(r'(.)\1+',r'\1',s)
 def fsim(a,b):
     a,b=set(fore(a).split()),set(fore(b).split()); return bool(a) and bool(b) and (a<=b or b<=a)
