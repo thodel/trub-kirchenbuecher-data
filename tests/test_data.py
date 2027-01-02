@@ -59,6 +59,13 @@ class Data(unittest.TestCase):
     def test_marriages_agree_with_the_other_books(self):
         q=json.loads((R/'site/data/quality.json').read_text())['q']; t=[x for x in q['trautag'] if x[1]]
         self.assertGreater(sum(x[2]==0 for x in t)/len(t),.9); self.assertGreater(q['register_eintrag']['ehen_im_reg']/q['register_eintrag']['ehen'],.98)
+    def test_links_to_the_address_books(self):
+        L=json.loads((R/'links/vernetzte_schweiz.json').read_text()); V=D('vs')
+        for x in L: self.assertIn(x['p'],self.P); self.assertTrue(x['why'] and x['r'])
+        self.assertEqual(len(L),len({(x['p'],x['e'] or x['r'][0][1]) for x in L})); self.assertEqual(sum(map(len,V.values())),len(L))
+        h,=[p for p,r in self.E['18-0183l-2'][13] if r=='kind']; f,=[p for p,r in self.E['18-0183l-2'][13] if r=='vater']
+        self.assertIn('aarau:1877-gebaeude-042-E027',{r[1] for x in L if x['p']==h for r in x['r']})
+        self.assertIn('18-0019l-1',{v[0] for v in self.X[f]['ev']})      # Hermann's father is the one of the other Aarau baptisms
     def test_names(self):
         self.assertTrue(fsim('Christen','Christian') and ssim('Wüthrich','Wütrich') and ssim('Wasmer','Waßmer'))
         self.assertFalse(fsim('Hans','Peter') or ssim('Beer','Burri'))

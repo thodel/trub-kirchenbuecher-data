@@ -39,6 +39,10 @@ for k in sorted(raw):
             if kn&{'Blumer','Blumier'}:                                             # checked against the images: Blunier, as in the index
                 for p in e['personen']:
                     if p.get('nachname') in('Blumer','Blumier'): p['nachname']='Blunier'
+            if k=='K_Trub_18_p0183_l':                                              # checked against the image: Waßmer, not Weimann
+                e['text']=e.get('text','').replace('Elisabeth Weimann','Elisabeth Waßmer'); e['unsicher']=['Waßmer' if u=='Weimann' else u for u in e.get('unsicher') or []]
+                for p in e['personen']:
+                    if p.get('nachname')=='Weimann': p['nachname']='Waßmer'
         ehe=k[7:9] in('26','27') and e['typ']=='ehe'; vk=e.get('verk') if date(e.get('verk') or '') else ''
         if ehe:
             a,b=date(vk),date(iso); g=[date(p.get(q) or '') for p in e.get('personen') or [] if p.get('rolle') in('braeutigam','braut') for q in('get','geb')]

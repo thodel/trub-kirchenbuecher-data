@@ -34,6 +34,7 @@ sind; liegen sie lokal in `site/img/`, zeigt der Viewer sie unter `localhost` an
 | `scripts/measure_weddings.py` | Ehen gegen die Trautage in den Bänden 18–20, unmögliche Lebensläufe |
 | `scripts/compare.py` | zwei Leser im Vergleich (Abweichung, nie Qualität) |
 | `scripts/link_vs.py` | Treffer in Vernetzte Schweiz → `links/vernetzte_schweiz.json` |
+| `scripts/link_faelle.py` | einzeln geprüfte Fälle aus dem Vergleich der Taufen mit den Adressbüchern (Beruf, Haushalt, anderer Heimatort), ergänzt dieselbe Datei |
 | `scripts/link_gericht.py` | Einträge der Turmbücher und Chorgerichtsmanuale, die einen Ort nennen (Orte, keine Personen) → `site/data/gericht.json` |
 | `scripts/genealogie.py` | Stammbäume ab drei Generationen; ergänzte Verbindungen mit Stufe und Probe → `genealogy.json` |
 | `scripts/finish.py` | `vs.json`, `quality.json` |
@@ -43,6 +44,7 @@ sind; liegen sie lokal in `site/img/`, zeigt der Viewer sie unter `localhost` an
     python scripts/build_data.py
     python scripts/compare.py
     python scripts/link_vs.py ../vernetzte-schweiz
+    python scripts/link_faelle.py ../vernetzte-schweiz
     python scripts/link_gericht.py ../vernetzte-vormoderne
     python scripts/finish.py
     python tests/test_data.py

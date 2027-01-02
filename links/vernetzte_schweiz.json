@@ -1,5 +1,106 @@
 [
  {
+  "p": "18-0183l-2-0",
+  "e": "e790ca1c8e7",
+  "g": "sicher",
+  "why": [
+   "Name; in den gelesenen Bänden der einzige Hermann Siegenthaler im passenden Alter",
+   "Heimatort im Adressbuch «Trub»",
+   "in Aarau getauft",
+   "1877 im selben Haus (772) wie die Mutter, Siegenthaler geb. Waßmer"
+  ],
+  "m": "Aarau",
+  "q": "ab",
+  "ev": "18-0183l-2",
+  "ym": 1848,
+  "h": false,
+  "r": [
+   [
+    1877,
+    "aarau:1877-gebaeude-042-E027",
+    "Siegenthaler, Hermann, Uhrenmacher, von das."
+   ],
+   [
+    1879,
+    "aarau:1879-gebaeude-010-E042",
+    "Siegenthaler, Hermann, Uhrenmacher, von Trub."
+   ],
+   [
+    1881,
+    "aarau:1881-gebaeude-010-E038",
+    "Siegenthaler, Hermann, Uhrenmacher, von Trub."
+   ]
+  ],
+  "fall": 1
+ },
+ {
+  "p": "18-0183l-2-0",
+  "e": "e48cf8a1400",
+  "g": "sicher",
+  "why": [
+   "Name; in den gelesenen Bänden der einzige Hermann Siegenthaler im passenden Alter",
+   "Heimatort im Adressbuch «Trub»",
+   "in Aarau getauft",
+   "1877 im selben Haus (772) wie die Mutter, Siegenthaler geb. Waßmer"
+  ],
+  "m": "Aarau",
+  "q": "ab",
+  "ev": "18-0183l-2",
+  "ym": 1848,
+  "h": false,
+  "r": [
+   [
+    1888,
+    "aarau:1888-einwohner-132-L013",
+    "Siegenthaler-Hirt, Hermann, Uhrenmacher von Trueb (Bern), Bahnhofstraße 1025."
+   ],
+   [
+    1888,
+    "aarau:1888-gebaeude-075-L045",
+    "Siegenthaler-Hirt, Hermann, Uhrenmacher, von Trueb (Bern)."
+   ],
+   [
+    1892,
+    "aarau:1892-einwohner-141-L020",
+    "Siegenthaler-Hirt, Hermann, Uhrenmacher von Trueb (Bern), Laurenzenvorstadt 376."
+   ],
+   [
+    1896,
+    "aarau:1896-einwohner-158-L009",
+    "Siegenthaler, Hermann, Uhrmacher, Hammer 189."
+   ],
+   [
+    1896,
+    "aarau:1896-gebaeude-040-L013",
+    "Siegenthaler-Hirt, Hermann, Uhrenmacher, von Trub (Bern)."
+   ]
+  ],
+  "fall": 1
+ },
+ {
+  "p": "25-0041l-2-0",
+  "e": "e908f74905e",
+  "g": "sicher",
+  "why": [
+   "Name und Beruf («Ladenhändler», «Ladenhandlung»)",
+   "Heimatort im Adressbuch «Trub»",
+   "Ehe- und Taufrodel nennen Aarau als Wohn- und Taufort"
+  ],
+  "m": "Aarau",
+  "q": "ab",
+  "ev": "18-0183l-2",
+  "ym": 1839,
+  "h": true,
+  "r": [
+   [
+    1869,
+    "aarau:1869-gebaeude-044-E031",
+    "Siegenthaler, Bernh., von Trub, Ladenhandlung."
+   ]
+  ],
+  "fall": 1
+ },
+ {
   "p": "25-0041l-2-2",
   "e": "e2df269190d",
   "g": "sicher",
@@ -107,6 +208,147 @@
     "Siegenthaler-Waßmer, Elisabeth, Wittwe, Partik., von Trueb (Bern), vor dem Haldenthor 772."
    ]
   ]
+ },
+ {
+  "p": "27-0161r-2-0",
+  "e": "ee7fae8d1fa",
+  "g": "sicher",
+  "why": [
+   "Familiennamen beider Eheleute (Hauri–Siegenthaler)",
+   "Vorname",
+   "Heimatort im Adressbuch «Seengen», wie im Eherodel",
+   "Eherodel nennt Aarau als Wohnort"
+  ],
+  "m": "Aarau",
+  "q": "ab",
+  "ev": "27-0161r-2",
+  "ym": 1875,
+  "h": true,
+  "r": [
+   [
+    1877,
+    "aarau:1877-gebaeude-021-E018",
+    "Hauri-Siegenthaler, Karl, Ziegler, von Seengen."
+   ],
+   [
+    1879,
+    "aarau:1879-gebaeude-045-E002",
+    "Hauri-Siegenthaler, Karl, Ziegler, Ziegel- und Kalkbrennerei, von Seengen."
+   ],
+   [
+    1884,
+    "aarau:1884-einwohner-029-L034",
+    "*— -Siegenthaler, Karl, Ziegler, Rainstraße 866."
+   ],
+   [
+    1888,
+    "aarau:1888-einwohner-109-L023",
+    "[handschriftlich: ✗]Hauri-Siegenthaler, Karl, Ziegler, Rain 866."
+   ],
+   [
+    1892,
+    "aarau:1892-einwohner-116-L028",
+    "Hauri-Siegenthaler, Karl, Ziegler, Rain 866."
+   ],
+   [
+    1896,
+    "aarau:1896-einwohner-125-L032",
+    "— Karl, Ziegler, Rain 866."
+   ],
+   [
+    1899,
+    "aarau:1899-einwohner-122-L024",
+    "— Karl, Ziegler, Rain 866."
+   ],
+   [
+    1901,
+    "aarau:1901-einwohner-113-L047",
+    "— Karl, Ziegler, Rain 487."
+   ]
+  ],
+  "fall": 1
+ },
+ {
+  "p": "27-0161r-2-0",
+  "e": "e8f41399f4f",
+  "g": "sicher",
+  "why": [
+   "Familiennamen beider Eheleute (Hauri–Siegenthaler)",
+   "Vorname",
+   "Heimatort im Adressbuch «Seengen», wie im Eherodel",
+   "Eherodel nennt Aarau als Wohnort"
+  ],
+  "m": "Aarau",
+  "q": "ab",
+  "ev": "27-0161r-2",
+  "ym": 1875,
+  "h": true,
+  "r": [
+   [
+    1913,
+    "aarau:1913-einwohner-169-L031",
+    "— -Siegenthaler, Karl, Privatier, Seengen. Schönenwerderstr. 1688."
+   ]
+  ],
+  "fall": 1
+ },
+ {
+  "p": "18-0043l-2-0",
+  "e": "e7f000da929",
+  "g": "sicher",
+  "why": [
+   "Voller Name",
+   "Heimatort im Adressbuch «Trueb, Bern»",
+   "in Basel getauft und getraut",
+   "1868 an derselben Adresse wie die Mutter Verena (Rheingasse 47)"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "18-0043l-2",
+  "ym": 1844,
+  "h": false,
+  "r": [
+   [
+    1868,
+    "basel:1868-einwohner-109-E018",
+    "173 Krähenbühl, Ernst Aug., Buchdruckergeh., v. Trueb, Bern, 47 Rheingasse."
+   ]
+  ],
+  "fall": 1
+ },
+ {
+  "p": "18-0043l-2-1",
+  "e": "e69cf7dd243",
+  "g": "sicher",
+  "why": [
+   "Name",
+   "Heimatort im Adressbuch «Trueb, Bern»",
+   "Taufrodel nennt Basel als Taufort des Sohnes",
+   "1868 an derselben Adresse wie der Sohn Ernst August (Rheingasse 47)"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "18-0043l-2",
+  "ym": 1844,
+  "h": false,
+  "r": [
+   [
+    1868,
+    "basel:1868-einwohner-109-E019",
+    "173 — Verena, Zettlerin, v. Trueb, Bern, 47 Rheingasse."
+   ],
+   [
+    1870,
+    "basel:1870-einwohner-104-E041",
+    "173 Krähenbühl, Verena, Zettlerin, v. Trüb, Bern, 6 Todtentanz."
+   ],
+   [
+    1874,
+    "basel:1874-einwohner-089-E017",
+    "Krähenbühl Verena, Zettlerin, 123 Mittlerestr."
+   ]
+  ],
+  "fall": 1
  },
  {
   "p": "18-0060l-2-1",
@@ -440,6 +682,84 @@
   ]
  },
  {
+  "p": "18-0043l-2-0",
+  "e": "e0966baa94c",
+  "g": "wahrscheinlich",
+  "why": [
+   "Familiennamen beider Eheleute (Krähenbühl–Ebner)",
+   "Vorname",
+   "Beruf Buchdrucker wie 1868",
+   "Ehe- und Taufrodel nennen Basel",
+   "Heimatort im Adressbuch nicht genannt"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "27-0122r-6",
+  "ym": 1873,
+  "h": true,
+  "r": [
+   [
+    1874,
+    "basel:1874-einwohner-089-E050",
+    "Krayenbühl-Ebner Aug., Buchdrucker, 67 Hammerstr."
+   ]
+  ],
+  "fall": 1
+ },
+ {
+  "p": "18-0043l-2-0",
+  "e": "eb5928c4c93",
+  "g": "wahrscheinlich",
+  "why": [
+   "Familiennamen beider Eheleute (Krähenbühl–Ebner)",
+   "Vorname",
+   "Beruf Buchdrucker wie 1868",
+   "Ehe- und Taufrodel nennen Basel",
+   "Heimatort im Adressbuch nicht genannt"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "27-0122r-6",
+  "ym": 1873,
+  "h": true,
+  "r": [
+   [
+    1877,
+    "basel:1877-einwohner-119-E042",
+    "Krähenbühl-Ebner Ernst August, Buch drucker, 2 Petersg."
+   ],
+   [
+    1880,
+    "basel:1880-einwohner-138-E039",
+    "— -Ebner Ernst Aug., Buchdruckergeh., 50 Herrengabenweg."
+   ]
+  ],
+  "fall": 1
+ },
+ {
+  "p": "18-0043l-2-1",
+  "e": "e5038ab4ce1",
+  "g": "wahrscheinlich",
+  "why": [
+   "Name und Beruf (Zettlerin)",
+   "gleiche Adresse wie 1874 (Mittlere Strasse 123)",
+   "Heimatort im Adressbuch nicht genannt"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "18-0043l-2",
+  "ym": 1844,
+  "h": false,
+  "r": [
+   [
+    1880,
+    "basel:1880-einwohner-138-E041",
+    "— Verena, Zettlerin, 123 Mittlere str."
+   ]
+  ],
+  "fall": 1
+ },
+ {
   "p": "26-0070l-2-3",
   "e": "e810c545a18",
   "g": "wahrscheinlich",
@@ -551,6 +871,98 @@
     "— gesch. Müller Verena Sophie, Gouvernante, 6 Schönbeinstr."
    ]
   ]
+ },
+ {
+  "p": "18-0043l-2-0",
+  "e": "e8a8530a6c9",
+  "g": "möglich",
+  "why": [
+   "Familiennamen beider Eheleute (Krähenbühl–Ebner)",
+   "Vorname nur «Aug.»",
+   "Beruf Buchdrucker",
+   "dagegen: Die Witwe heisst ab 1890 Stephanie, die Frau im Eherodel Amalia"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "27-0122r-6",
+  "ym": 1873,
+  "h": true,
+  "r": [
+   [
+    1883,
+    "basel:1883-einwohner-149-E022",
+    "— -Ebner Aug., Buchdrucker, 18 Erlenw."
+   ],
+   [
+    1885,
+    "basel:1885-einwohner-152-E023",
+    "— -Ebner Aug., Buchdrucker, 18 Erlenw."
+   ]
+  ],
+  "fall": 1
+ },
+ {
+  "p": "18-0043l-2-0",
+  "e": "e2cac86f443",
+  "g": "möglich",
+  "why": [
+   "Familiennamen beider Eheleute (Krähenbühl–Ebner)",
+   "Vorname nur «Aug.»",
+   "Beruf Buchdrucker",
+   "dagegen: Die Witwe heisst ab 1890 Stephanie, die Frau im Eherodel Amalia"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "27-0122r-6",
+  "ym": 1873,
+  "h": true,
+  "r": [
+   [
+    1884,
+    "basel:1884-einwohner-157-E063",
+    "— -Ebner Aug., Buchdrucker, 18 Erleng."
+   ]
+  ],
+  "fall": 1
+ },
+ {
+  "p": "18-0043l-2-0",
+  "e": "eb254f5fbe1",
+  "g": "möglich",
+  "why": [
+   "Familiennamen beider Eheleute (Krähenbühl–Ebner)",
+   "Vorname nur «Aug.»",
+   "Beruf Buchdrucker",
+   "dagegen: Die Witwe heisst ab 1890 Stephanie, die Frau im Eherodel Amalia"
+  ],
+  "m": "Basel",
+  "q": "ab",
+  "ev": "27-0122r-6",
+  "ym": 1873,
+  "h": true,
+  "r": [
+   [
+    1886,
+    "basel:1886-einwohner-161-E001",
+    "Krähenbühl-Ebner Aug., Buchdrucker, 111 Itelpfad."
+   ],
+   [
+    1887,
+    "basel:1887-einwohner-167-E010",
+    "— -EbnerAug., Buchdrucker, 111 Itelpfad."
+   ],
+   [
+    1888,
+    "basel:1888-einwohner-165-E022",
+    "— Ebner Aug., Buchdrucker, 111 Itelpfad."
+   ],
+   [
+    1889,
+    "basel:1889-einwohner-168-E009",
+    "— -Ebner Aug., Buchdrucker, 111 Itelpfad."
+   ]
+  ],
+  "fall": 1
  },
  {
   "p": "18-0169r-4-0",
